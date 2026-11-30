@@ -72,11 +72,18 @@ async def _run(settings: Settings) -> None:
                     PAY_PAID_TEXT.format(reports=int(payment["reports"])),  # type: ignore[arg-type]
                 )
 
+        async def send_system_alert(text: str) -> None:
+            if settings.support_group_id is None:
+                raise RuntimeError("SUPPORT_GROUP_ID не настроен")
+            await bot.send_message(settings.support_group_id, text)
+
         webhook_runner = await start_webhook(
             build_webhook_app(
                 quota=quota_store,
                 password2=settings.robokassa_password2 or "",
                 notify=notify_paid,
+                alert=send_system_alert,
+                alert_token=settings.system_alert_token,
             ),
             host=settings.robokassa_webhook_host,
             port=settings.robokassa_webhook_port,

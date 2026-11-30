@@ -26,6 +26,9 @@ class Settings:
     robokassa_test: bool = True
     robokassa_webhook_host: str = "127.0.0.1"
     robokassa_webhook_port: int = 0
+    # общий секрет для /system-alert (алерты системного монитора в группу
+    # поддержки); пусто — endpoint выключен
+    system_alert_token: str | None = None
     demo_report_path: str | None = None
     offer_url: str | None = None
     privacy_url: str | None = None
@@ -109,6 +112,8 @@ class Settings:
             robokassa_webhook_port=int(
                 (source.get("ROBOKASSA_WEBHOOK_PORT") or "0").strip() or "0"
             ),
+            system_alert_token=(source.get("SYSTEM_ALERT_TOKEN") or "").strip()
+            or None,
             demo_report_path=(source.get("DEMO_REPORT_PATH") or "").strip() or None,
             offer_url=(source.get("OFFER_URL") or "").strip() or None,
             privacy_url=(source.get("PRIVACY_URL") or "").strip() or None,

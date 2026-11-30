@@ -13,6 +13,7 @@ MD5(OutSum:InvId:Пароль#2:Shp_* по алфавиту) — пароль �
 from __future__ import annotations
 
 import hashlib
+import json
 import logging
 from collections.abc import Awaitable, Callable, Mapping
 from typing import Any
@@ -24,10 +25,16 @@ from .quota import QuotaStore
 LOGGER = logging.getLogger("terralogic_bot")
 
 RESULT_PATH = "/robokassa/result"
+ALERT_PATH = "/system-alert"
 
 # notify(payment) — оплаченный счёт целиком: пользователь, сумма, предмет
 # заказа. Вызывается один раз на счёт (первое успешное зачисление).
 NotifyFn = Callable[[Mapping[str, Any]], Awaitable[None]]
+
+# alert(text) — публикация алерта системного монитора в группу поддержки.
+AlertFn = Callable[[str], Awaitable[None]]
+
+_MAX_ALERT_LEN = 3500  # лимит Telegram 4096, оставляем запас
 
 
 def verify_result_signature(
@@ -52,8 +59,16 @@ def build_webhook_app(
     quota: QuotaStore,
     password2: str,
     notify: NotifyFn | None = None,
+    alert: AlertFn | None = None,
+    alert_token: str | None = None,
 ) -> web.Application:
-    """aiohttp-приложение с единственным endpoint'ом ResultURL."""
+    """aiohttp-приложение: ResultURL Robokassa + приём системных алертов.
+
+    /system-alert — входная точка для watchdog'а инфраструктуры (монитор
+    docker-стека на рабочей станции): принимает {"token", "text"} и
+    ретранслирует текст в группу поддержки. Без настроенного
+    alert_token endpoint отвечает 503 — фича выключена.
+    """
 
     async def result(request: web.Request) -> web.Response:
         data = await request.post()
@@ -114,8 +129,33 @@ def build_webhook_app(
                     LOGGER.exception("robokassa result: notify failed: inv=%s", inv_id)
         return web.Response(text=f"OK{inv_id}")
 
+    async def system_alert(request: web.Request) -> web.Response:
+        if alert is None or not alert_token:
+            return web.Response(status=503, text="system alert disabled")
+        try:
+            payload = await request.json()
+        except json.JSONDecodeError:
+            LOGGER.warning("system-alert: malformed json")
+            return web.Response(status=400, text="bad json")
+        if str(payload.get("token") or "") != alert_token:
+            LOGGER.warning("system-alert: bad token from %s", request.remote)
+            return web.Response(status=403, text="bad token")
+        text = str(payload.get("text") or "").strip()
+        if not text:
+            return web.Response(status=400, text="empty text")
+        if len(text) > _MAX_ALERT_LEN:
+            text = text[:_MAX_ALERT_LEN] + "…"
+        try:
+            await alert(text)
+        except Exception:
+            LOGGER.exception("system-alert: deliver failed")
+            return web.Response(status=502, text="deliver failed")
+        LOGGER.info("system-alert: relayed to support group")
+        return web.Response(text="OK")
+
     app = web.Application()
     app.router.add_post(RESULT_PATH, result)
+    app.router.add_post(ALERT_PATH, system_alert)
     return app
 
 

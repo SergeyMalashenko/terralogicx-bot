@@ -199,3 +199,61 @@ async def test_result_notify_failure_still_ok(quota: QuotaStore) -> None:
     assert status == 200
     assert body == f"OK{inv_id}"
     assert quota.credits(111) == 1
+
+
+ALERT_TOKEN = "alert-secret"
+
+
+def _alert_app(
+    quota: QuotaStore, sent: list[str], *, token: str | None = ALERT_TOKEN
+):
+    async def alert(text: str) -> None:
+        sent.append(text)
+
+    return build_webhook_app(
+        quota=quota, password2=PASSWORD2, alert=alert, alert_token=token
+    )
+
+
+async def test_system_alert_relays_text(quota: QuotaStore) -> None:
+    sent: list[str] = []
+    app = _alert_app(quota, sent)
+    async with TestClient(TestServer(app)) as client:
+        response = await client.post(
+            "/system-alert", json={"token": ALERT_TOKEN, "text": "pyrgis DOWN"}
+        )
+    assert response.status == 200
+    assert sent == ["pyrgis DOWN"]
+
+
+async def test_system_alert_rejects_bad_token(quota: QuotaStore) -> None:
+    sent: list[str] = []
+    app = _alert_app(quota, sent)
+    async with TestClient(TestServer(app)) as client:
+        response = await client.post(
+            "/system-alert", json={"token": "wrong", "text": "pyrgis DOWN"}
+        )
+    assert response.status == 403
+    assert sent == []
+
+
+async def test_system_alert_disabled_without_token(quota: QuotaStore) -> None:
+    sent: list[str] = []
+    app = _alert_app(quota, sent, token=None)
+    async with TestClient(TestServer(app)) as client:
+        response = await client.post(
+            "/system-alert", json={"token": "any", "text": "pyrgis DOWN"}
+        )
+    assert response.status == 503
+    assert sent == []
+
+
+async def test_system_alert_truncates_long_text(quota: QuotaStore) -> None:
+    sent: list[str] = []
+    app = _alert_app(quota, sent)
+    async with TestClient(TestServer(app)) as client:
+        response = await client.post(
+            "/system-alert", json={"token": ALERT_TOKEN, "text": "x" * 5000}
+        )
+    assert response.status == 200
+    assert len(sent[0]) <= 3501

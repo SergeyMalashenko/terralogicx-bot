@@ -1,0 +1,23 @@
+# TerraLogicX Telegram-бот (Jetson). Подъём: docker compose up -d --build
+# Трафик в Telegram идёт через AmneziaWG (policy routing хоста действует
+# и на контейнерный NAT-трафик). Webhook опубликован на всех интерфейсах:
+# 127.0.0.1 — для cloudflared (Robokassa), 192.168.55.1 — для системного
+# монитора на рабочей станции (/system-alert).
+name: terralogicx-bot
+
+services:
+  bot:
+    build: .
+    image: terralogicx/bot:latest
+    container_name: terralogicx-bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      # внутри контейнера слушаем все интерфейсы — иначе docker NAT
+      # не доставит ни webhook, ни system-alert
+      ROBOKASSA_WEBHOOK_HOST: 0.0.0.0
+      TZ: Europe/Moscow
+    ports:
+      - "8088:8088"
+    volumes:
+      - ./data:/app/data
