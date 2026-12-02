@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from urllib.parse import parse_qs, urlencode, urlparse
+from urllib.parse import parse_qs, urlparse
 
 import pytest
 
@@ -55,11 +55,11 @@ def _payment_url(**overrides):
 def test_payment_url_signature_matches_docs_formula():
     url = _payment_url()
     query = parse_qs(urlparse(url).query)
-    # подпись: MD5(login:sum:inv:Receipt(url-enc):pass1:Shp_user_id) — Receipt
-    # в подписи в том же URL-кодированном виде, что и в ссылке
-    encoded_receipt = urlencode({"Receipt": query["Receipt"][0]})[len("Receipt="):]
+    # подпись: MD5(login:sum:inv:Receipt(сырой JSON):pass1:Shp_user_id) —
+    # эмпирически шлюз сверяет подпись с декодированным Receipt (код 29
+    # при подписи URL-кодированного значения)
     expected = hashlib.md5(
-        f"demo:3000.00:7:{encoded_receipt}:p1:Shp_user_id=42".encode()
+        f"demo:3000.00:7:{query['Receipt'][0]}:p1:Shp_user_id=42".encode()
     ).hexdigest()
     assert query["SignatureValue"] == [expected]
     assert query["MerchantLogin"] == ["demo"]

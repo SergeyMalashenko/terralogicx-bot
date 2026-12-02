@@ -113,19 +113,19 @@ def build_payment_url(
 ) -> str:
     """Подписанная ссылка на платёжную страницу Robokassa.
 
-    Подпись: MD5(MerchantLogin:OutSum:InvId:Receipt(url-encoded):Пароль#1:
-    Shp_user_id=<id>). Receipt (номенклатура чека 54-ФЗ) обязателен для
-    фискализации и участвует в подписи в URL-кодированном виде — тем же
-    кодированием, что уйдёт в итоговую ссылку. description — назначение
-    платежа (видно плательщику и в чеке), Robokassa ограничивает его
-    100 символами.
+    Подпись: MD5(MerchantLogin:OutSum:InvId:Receipt:Пароль#1:Shp_user_id=
+    <id>). Receipt (номенклатура чека 54-ФЗ) обязателен для фискализации;
+    в подпись входит СЫРЫМ JSON (документация предписывает URL-кодировать,
+    но эмпирически шлюз сверяет подпись с декодированным значением —
+    проверено против auth.robokassa.ru, иначе код ошибки 29).
+    description — назначение платежа (видно плательщику и в чеке),
+    Robokassa ограничивает его 100 символами.
     """
     out_sum = f"{package.price_rub:.2f}"
     shp = {"Shp_user_id": str(user_id)}
     receipt = _receipt_json(package, description)
-    encoded_receipt = urlencode({"Receipt": receipt})[len("Receipt="):]
     signature_base = ":".join(
-        [merchant_login, out_sum, str(inv_id), encoded_receipt, password1]
+        [merchant_login, out_sum, str(inv_id), receipt, password1]
         + [f"{key}={value}" for key, value in sorted(shp.items())]
     )
     signature = hashlib.md5(signature_base.encode()).hexdigest()
