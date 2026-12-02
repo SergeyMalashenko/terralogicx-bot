@@ -257,3 +257,101 @@ async def test_system_alert_truncates_long_text(quota: QuotaStore) -> None:
         )
     assert response.status == 200
     assert len(sent[0]) <= 3501
+
+
+PROMO_TOKEN = "alert-secret"
+
+
+def _draft_app(quota: QuotaStore, drafts: list[dict], *, token: str | None):
+    async def draft(payload: dict) -> None:
+        drafts.append(payload)
+
+    return build_webhook_app(
+        quota=quota,
+        password2=PASSWORD2,
+        alert_token=token,
+        draft=draft,
+    )
+
+
+async def test_promo_draft_relays_to_group(quota: QuotaStore) -> None:
+    drafts: list[dict] = []
+    app = _draft_app(quota, drafts, token=PROMO_TOKEN)
+    async with TestClient(TestServer(app)) as client:
+        response = await client.post(
+            "/promo-draft",
+            json={
+                "token": PROMO_TOKEN,
+                "id": 3,
+                "target": "@g",
+                "kind": "post",
+                "text": "Проверка https://t.me/x?start=promo_g",
+            },
+        )
+    assert response.status == 200
+    assert drafts == [
+        {"id": 3, "target": "@g", "kind": "post", "text": "Проверка https://t.me/x?start=promo_g"}
+    ]
+
+
+async def test_promo_draft_rejects_bad_token(quota: QuotaStore) -> None:
+    drafts: list[dict] = []
+    app = _draft_app(quota, drafts, token=PROMO_TOKEN)
+    async with TestClient(TestServer(app)) as client:
+        response = await client.post(
+            "/promo-draft",
+            json={
+                "token": "wrong",
+                "id": 3,
+                "target": "@g",
+                "kind": "post",
+                "text": "x",
+            },
+        )
+    assert response.status == 403
+    assert drafts == []
+
+
+async def test_promo_draft_disabled_without_token(quota: QuotaStore) -> None:
+    drafts: list[dict] = []
+    app = _draft_app(quota, drafts, token=None)
+    async with TestClient(TestServer(app)) as client:
+        response = await client.post(
+            "/promo-draft",
+            json={"token": "any", "id": 3, "target": "@g", "kind": "post", "text": "x"},
+        )
+    assert response.status == 503
+
+
+async def test_promo_draft_validates_payload(quota: QuotaStore) -> None:
+    drafts: list[dict] = []
+    app = _draft_app(quota, drafts, token=PROMO_TOKEN)
+    bad_payloads = [
+        {"token": PROMO_TOKEN, "id": "x", "target": "@g", "kind": "post", "text": "x"},
+        {"token": PROMO_TOKEN, "id": 1, "target": "", "kind": "post", "text": "x"},
+        {"token": PROMO_TOKEN, "id": 1, "target": "@g", "kind": "spam", "text": "x"},
+        {"token": PROMO_TOKEN, "id": 1, "target": "@g", "kind": "post", "text": ""},
+    ]
+    async with TestClient(TestServer(app)) as client:
+        for payload in bad_payloads:
+            response = await client.post("/promo-draft", json=payload)
+            assert response.status == 400, payload
+    assert drafts == []
+
+
+async def test_promo_draft_truncates_long_text(quota: QuotaStore) -> None:
+    drafts: list[dict] = []
+    app = _draft_app(quota, drafts, token=PROMO_TOKEN)
+    async with TestClient(TestServer(app)) as client:
+        response = await client.post(
+            "/promo-draft",
+            json={
+                "token": PROMO_TOKEN,
+                "id": 1,
+                "target": "@g",
+                "kind": "post",
+                "text": "y" * 5000,
+            },
+        )
+    assert response.status == 200
+    assert len(drafts[0]["text"]) <= 3501

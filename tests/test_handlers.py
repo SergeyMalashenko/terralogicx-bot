@@ -28,6 +28,8 @@ from terralogic_bot.handlers import (
     LISTING_FAILED_TEXT,
     NOT_COLLECTED_TEXT,
     NOT_FOUND_TEXT,
+    PROMO_DISABLED_TEXT,
+    PROMO_FAILED_TEXT,
     START_TEXT,
     STATUS_USAGE_TEXT,
     UNAVAILABLE_TEXT,
@@ -112,6 +114,11 @@ class FakeMessage:
     ) -> None:
         self.documents.append((document, caption))
         self.document_kwargs.append(dict(kwargs))
+
+    async def edit_text(self, text: str, **kwargs: object) -> None:
+        self.text = text
+        if kwargs.get("reply_markup") is None:
+            self.markup_removed = True
 
     async def edit_reply_markup(self, reply_markup: object = None) -> None:
         if reply_markup is None:
@@ -1304,3 +1311,117 @@ async def test_progress_status_survives_send_failure(tmp_path, monkeypatch):
 
     assert message.status_messages == []
     assert len(message.documents) == 1
+
+
+# --- promo: deep-link метка и решения по черновикам -------------------------
+
+
+async def test_start_records_promo_tag(tmp_path):
+    from types import SimpleNamespace
+
+    quota = QuotaStore(":memory:")
+    try:
+        router = build_router(
+            FakeClient(), _settings(tmp_path), quota
+        )
+        message = FakeMessage("/start", user_id=42)
+        command = SimpleNamespace(args="promo_mos_obl")
+        await _handler(router, "start")(message, command)
+        assert message.answers == [START_TEXT]
+        counts = quota.promo_start_counts()
+        assert counts[0]["tag"] == "mos_obl"
+        assert counts[0]["users"] == 1
+    finally:
+        quota.close()
+
+
+async def test_start_ignores_unknown_tag(tmp_path):
+    from types import SimpleNamespace
+
+    quota = QuotaStore(":memory:")
+    try:
+        router = build_router(FakeClient(), _settings(tmp_path), quota)
+        message = FakeMessage("/start")
+        await _handler(router, "start")(
+            message, SimpleNamespace(args="utm_something")
+        )
+        assert quota.promo_start_counts() == []
+    finally:
+        quota.close()
+
+
+async def _promo_callback_server(status: int = 200):
+    from aiohttp import web
+    from aiohttp.test_utils import TestClient, TestServer
+
+    seen: dict = {}
+
+    async def action(request: web.Request) -> web.Response:
+        seen["payload"] = await request.json()
+        return web.Response(status=status, text="ok")
+
+    app = web.Application()
+    app.router.add_post("/action", action)
+    server = TestServer(app)
+    client = TestClient(server)
+    await client.start_server()
+    return client, seen
+
+
+async def test_promo_decision_approve_posts_to_callback(tmp_path):
+    client, seen = await _promo_callback_server(200)
+    try:
+        settings = replace(
+            _settings(tmp_path),
+            promo_callback_url=str(client.make_url("/action")),
+            system_alert_token="secret",
+        )
+        router = build_router(FakeClient(), settings)
+        query = FakeCallbackQuery("promo:approve:7")
+        await _callback_handler(router, "promo_decision")(query)
+        assert seen["payload"] == {"token": "secret", "id": 7, "decision": "approve"}
+        assert query.answered == [None]  # без текстового ответа при успехе
+    finally:
+        await client.close()
+
+
+async def test_promo_decision_skip_posts_to_callback(tmp_path):
+    client, seen = await _promo_callback_server(200)
+    try:
+        settings = replace(
+            _settings(tmp_path),
+            promo_callback_url=str(client.make_url("/action")),
+            system_alert_token="secret",
+        )
+        router = build_router(FakeClient(), settings)
+        query = FakeCallbackQuery("promo:skip:3")
+        await _callback_handler(router, "promo_decision")(query)
+        assert seen["payload"]["decision"] == "skip"
+    finally:
+        await client.close()
+
+
+async def test_promo_decision_reports_callback_failure(tmp_path):
+    settings = replace(
+        _settings(tmp_path),
+        promo_callback_url="http://127.0.0.1:1/action",  # порт закрыт
+        system_alert_token="secret",
+    )
+    router = build_router(FakeClient(), settings)
+    query = FakeCallbackQuery("promo:approve:7")
+    await _callback_handler(router, "promo_decision")(query)
+    assert query.answered == [PROMO_FAILED_TEXT]
+
+
+async def test_promo_decision_disabled_without_url(tmp_path):
+    router = build_router(FakeClient(), _settings(tmp_path))
+    query = FakeCallbackQuery("promo:approve:7")
+    await _callback_handler(router, "promo_decision")(query)
+    assert query.answered == [PROMO_DISABLED_TEXT]
+
+
+async def test_promo_decision_ignores_garbage(tmp_path):
+    router = build_router(FakeClient(), _settings(tmp_path))
+    query = FakeCallbackQuery("promo:boom:x")
+    await _callback_handler(router, "promo_decision")(query)
+    assert query.answered == [None]

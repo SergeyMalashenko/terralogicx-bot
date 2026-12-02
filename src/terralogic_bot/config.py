@@ -34,6 +34,9 @@ class Settings:
     privacy_url: str | None = None
     offer_version: str | None = None
     offer_text_path: str = "assets/TerraLogicX_Public_Offer.md"
+    # URL callback-сервера promo-сервиса (кнопки «Опубликовать»/«Пропустить»
+    # в группе поддержки); пусто — promo-кнопки отвечают ошибкой
+    promo_callback_url: str | None = None
 
     @property
     def payments_enabled(self) -> bool:
@@ -122,4 +125,6 @@ class Settings:
                 source.get("OFFER_TEXT_PATH")
                 or "assets/TerraLogicX_Public_Offer.md"
             ).strip(),
+            promo_callback_url=(source.get("PROMO_CALLBACK_URL") or "").strip()
+            or None,
         )

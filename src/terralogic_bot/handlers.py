@@ -53,6 +53,12 @@ from .payments import (
     check_invoice,
     package_for_user,
 )
+from .promo import (
+    PROMO_CALLBACK_PREFIX,
+    parse_promo_data,
+    parse_promo_tag,
+    submit_promo_decision,
+)
 from .quota import QuotaStore, remember_user
 from .support import support_start_button
 
@@ -208,6 +214,14 @@ FEEDBACK_FAILED_TEXT = "Не удалось сохранить оценку. П�
 
 _FEEDBACK_PREFIX = "fb"
 _FEEDBACK_VOTES = {"up", "down"}
+
+# Подпись под черновиком после решения (сообщение редактируется).
+PROMO_DECIDED_LABELS = {
+    "approve": "✅ Принято в публикацию.",
+    "skip": "⏭ Пропущено.",
+}
+PROMO_FAILED_TEXT = "Не удалось передать решение — promo-сервис недоступен."
+PROMO_DISABLED_TEXT = "Promo-интеграция не настроена."
 
 
 def feedback_keyboard(cadastral_number: str) -> InlineKeyboardMarkup:
@@ -897,8 +911,17 @@ def build_router(
     demo_file_ids: dict[str, str] = {}
 
     @router.message(CommandStart())
-    async def start(message: Message) -> None:
+    async def start(
+        message: Message, command: CommandObject | None = None
+    ) -> None:
         remember_user(quota, message.from_user)
+        # deep-link от promo-сервиса (?start=promo_<slug>) — метка конверсии
+        tag = parse_promo_tag(command.args if command else None)
+        if tag is not None and message.from_user is not None:
+            quota.record_promo_start(message.from_user.id, tag)
+            LOGGER.info(
+                "promo start: user=%s tag=%s", message.from_user.id, tag
+            )
         await message.answer(START_TEXT)
         await _send_demo_report(message, settings.demo_report_path, demo_file_ids)
 
@@ -1163,5 +1186,44 @@ def build_router(
             await query.answer(PAY_CANCELLED_TEXT)
             return
         await query.answer(PAY_PENDING_TEXT)
+
+    @router.callback_query(F.data.startswith(f"{PROMO_CALLBACK_PREFIX}:"))
+    async def promo_decision(query: CallbackQuery) -> None:
+        """«Опубликовать»/«Пропустить» под promo-черновиком в группе поддержки."""
+        parsed = parse_promo_data(query.data or "")
+        if parsed is None:
+            await query.answer()
+            return
+        decision, draft_id = parsed
+        if not settings.promo_callback_url:
+            await query.answer(PROMO_DISABLED_TEXT)
+            return
+        delivered = await submit_promo_decision(
+            callback_url=settings.promo_callback_url,
+            token=settings.system_alert_token,
+            draft_id=draft_id,
+            decision=decision,
+        )
+        if not delivered:
+            await query.answer(PROMO_FAILED_TEXT)
+            return
+        await query.answer()
+        message = query.message
+        if isinstance(message, Message):
+            try:
+                await message.edit_text(
+                    f"{message.text or ''}\n\n{PROMO_DECIDED_LABELS[decision]}",
+                    reply_markup=None,
+                )
+            except TelegramAPIError:
+                LOGGER.debug(
+                    "promo draft message not updated: id=%s", draft_id
+                )
+        LOGGER.info(
+            "promo decision: draft=%s decision=%s user=%s",
+            draft_id,
+            decision,
+            query.from_user.id if query.from_user else "?",
+        )
 
     return router

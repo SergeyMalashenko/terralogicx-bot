@@ -53,6 +53,12 @@ CREATE TABLE IF NOT EXISTS offer_versions (
     version TEXT PRIMARY KEY,
     text TEXT NOT NULL,
     created_at REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS promo_starts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    tag TEXT NOT NULL,
+    created_at REAL NOT NULL
 )
 """
 
@@ -350,6 +356,45 @@ class QuotaStore:
                 (user_id, username, first_name, last_name, now, now),
             )
             self._conn.commit()
+
+    def record_promo_start(self, user_id: int, tag: str) -> None:
+        """Записать вход по promo-ссылке ?start=promo_<tag> (конверсия).
+
+        Максимум одна запись на пару (user_id, tag): повторный /start по
+        той же ссылке не раздувает статистику.
+        """
+        with self._lock:
+            existing = self._conn.execute(
+                "SELECT 1 FROM promo_starts WHERE user_id = ? AND tag = ? "
+                "LIMIT 1",
+                (user_id, tag),
+            ).fetchone()
+            if existing:
+                return
+            self._conn.execute(
+                "INSERT INTO promo_starts (user_id, tag, created_at) "
+                "VALUES (?, ?, ?)",
+                (user_id, tag, time.time()),
+            )
+            self._conn.commit()
+
+    def promo_start_counts(self) -> list[dict[str, object]]:
+        """Сводка по promo-меткам: сколько уникальных пользователей пришло."""
+        with self._lock:
+            rows = self._conn.execute(
+                "SELECT tag, COUNT(DISTINCT user_id), MIN(created_at), "
+                "MAX(created_at) FROM promo_starts GROUP BY tag "
+                "ORDER BY MAX(created_at) DESC"
+            ).fetchall()
+        return [
+            {
+                "tag": row[0],
+                "users": row[1],
+                "first_at": row[2],
+                "last_at": row[3],
+            }
+            for row in rows
+        ]
 
     def list_users(self) -> list[dict[str, object]]:
         """Все известные пользователи, свежие сверху."""

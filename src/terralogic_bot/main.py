@@ -57,6 +57,7 @@ async def _run(settings: Settings) -> None:
     webhook_runner = None
     if settings.webhook_enabled:
         from .handlers import PAY_PAID_TEXT, BotChatSender, fulfill_paid_order
+        from .promo import promo_draft_keyboard, render_promo_draft_text
         from .webhook import build_webhook_app, start_webhook
 
         async def notify_paid(payment: Mapping[str, Any]) -> None:
@@ -77,6 +78,15 @@ async def _run(settings: Settings) -> None:
                 raise RuntimeError("SUPPORT_GROUP_ID не настроен")
             await bot.send_message(settings.support_group_id, text)
 
+        async def send_promo_draft(payload: Mapping[str, Any]) -> None:
+            if settings.support_group_id is None:
+                raise RuntimeError("SUPPORT_GROUP_ID не настроен")
+            await bot.send_message(
+                settings.support_group_id,
+                render_promo_draft_text(payload),
+                reply_markup=promo_draft_keyboard(int(payload["id"])),  # type: ignore[arg-type]
+            )
+
         webhook_runner = await start_webhook(
             build_webhook_app(
                 quota=quota_store,
@@ -84,6 +94,7 @@ async def _run(settings: Settings) -> None:
                 notify=notify_paid,
                 alert=send_system_alert,
                 alert_token=settings.system_alert_token,
+                draft=send_promo_draft,
             ),
             host=settings.robokassa_webhook_host,
             port=settings.robokassa_webhook_port,
