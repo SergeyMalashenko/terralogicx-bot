@@ -10,6 +10,7 @@ ResultURL не требуется. Считаются оплаченными с�
 from __future__ import annotations
 
 import hashlib
+import json
 import logging
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, replace
@@ -76,6 +77,30 @@ def package_for_user(code: str, *, first_purchase: bool) -> PaymentPackage | Non
     return package
 
 
+def _receipt_json(package: PaymentPackage, description: str | None) -> str:
+    """Номенклатура чека (54-ФЗ, РобоЧеки) — одна позиция-услуга.
+
+    sno не передаём: берётся из настроек ЛК. Ставка НДС — «без НДС» (УСН);
+    при смене налогового режима скорректировать tax. Способ расчёта —
+    полный расчёт при передаче (отчёт доставляется сразу после оплаты),
+    поэтому второй чек не требуется.
+    """
+    name = (description or f"TerraLogicX: {package.title}")[:128]
+    receipt = {
+        "items": [
+            {
+                "name": name,
+                "quantity": package.reports,
+                "sum": package.price_rub,
+                "payment_method": "full_payment",
+                "payment_object": "service",
+                "tax": "none",
+            }
+        ]
+    }
+    return json.dumps(receipt, ensure_ascii=False, separators=(",", ":"))
+
+
 def build_payment_url(
     *,
     merchant_login: str,
@@ -88,14 +113,19 @@ def build_payment_url(
 ) -> str:
     """Подписанная ссылка на платёжную страницу Robokassa.
 
-    Подпись: MD5(MerchantLogin:OutSum:InvId:Пароль#1:Shp_user_id=<id>).
-    description — назначение платежа (видно плательщику и в чеке),
-    Robokassa ограничивает его 100 символами.
+    Подпись: MD5(MerchantLogin:OutSum:InvId:Receipt(url-encoded):Пароль#1:
+    Shp_user_id=<id>). Receipt (номенклатура чека 54-ФЗ) обязателен для
+    фискализации и участвует в подписи в URL-кодированном виде — тем же
+    кодированием, что уйдёт в итоговую ссылку. description — назначение
+    платежа (видно плательщику и в чеке), Robokassa ограничивает его
+    100 символами.
     """
     out_sum = f"{package.price_rub:.2f}"
     shp = {"Shp_user_id": str(user_id)}
+    receipt = _receipt_json(package, description)
+    encoded_receipt = urlencode({"Receipt": receipt})[len("Receipt="):]
     signature_base = ":".join(
-        [merchant_login, out_sum, str(inv_id), password1]
+        [merchant_login, out_sum, str(inv_id), encoded_receipt, password1]
         + [f"{key}={value}" for key, value in sorted(shp.items())]
     )
     signature = hashlib.md5(signature_base.encode()).hexdigest()
@@ -106,6 +136,7 @@ def build_payment_url(
         "Description": (description or f"TerraLogicX: {package.title}")[:100],
         "SignatureValue": signature,
         "Culture": "ru",
+        "Receipt": receipt,
         **shp,
     }
     if test:

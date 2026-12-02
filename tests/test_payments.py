@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import hashlib
-from urllib.parse import parse_qs, urlparse
+import json
+from urllib.parse import parse_qs, urlencode, urlparse
 
 import pytest
 
@@ -54,13 +55,37 @@ def _payment_url(**overrides):
 def test_payment_url_signature_matches_docs_formula():
     url = _payment_url()
     query = parse_qs(urlparse(url).query)
-    expected = hashlib.md5(b"demo:3000.00:7:p1:Shp_user_id=42").hexdigest()
+    # подпись: MD5(login:sum:inv:Receipt(url-enc):pass1:Shp_user_id) — Receipt
+    # в подписи в том же URL-кодированном виде, что и в ссылке
+    encoded_receipt = urlencode({"Receipt": query["Receipt"][0]})[len("Receipt="):]
+    expected = hashlib.md5(
+        f"demo:3000.00:7:{encoded_receipt}:p1:Shp_user_id=42".encode()
+    ).hexdigest()
     assert query["SignatureValue"] == [expected]
     assert query["MerchantLogin"] == ["demo"]
     assert query["OutSum"] == ["3000.00"]
     assert query["InvId"] == ["7"]
     assert query["Shp_user_id"] == ["42"]
     assert query["IsTest"] == ["1"]
+
+
+def test_payment_url_receipt_structure():
+    url = _payment_url()
+    query = parse_qs(urlparse(url).query)
+    receipt = json.loads(query["Receipt"][0])
+    (item,) = receipt["items"]
+    assert item["quantity"] == PACKAGE.reports
+    assert item["sum"] == PACKAGE.price_rub
+    assert item["payment_object"] == "service"
+    assert item["payment_method"] == "full_payment"
+    assert item["tax"] == "none"
+
+
+def test_payment_url_receipt_name_uses_description():
+    url = _payment_url(description="Экспресс-проверка 50:13:0000000:83793")
+    query = parse_qs(urlparse(url).query)
+    receipt = json.loads(query["Receipt"][0])
+    assert receipt["items"][0]["name"] == "Экспресс-проверка 50:13:0000000:83793"
 
 
 def test_payment_url_production_omits_istest():
