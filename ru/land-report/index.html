@@ -396,7 +396,7 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
           </li>
           <li>
             <strong>3. Предварительный балл (0–100) и статус</strong>
-            Понятный ориентир по методике 6.3 или честное пояснение, каких ключевых сведений не хватает.
+            Понятный ориентир по методике 6.6 или честное пояснение, каких ключевых сведений не хватает.
           </li>
           <li>
             <strong>4. Список документов для продавца + 15 мин с юристом</strong>
@@ -613,9 +613,9 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
           <p>Проверяем, какие зоны пересекают именно ваш участок и какие требования удалось установить по доступным данным.</p>
         </article>
         <article class="card">
-          <span class="num">03 / МЕТОДИКА 6.3</span>
+          <span class="num">03 / МЕТОДИКА 6.6</span>
           <h3>Оцениваем по методике</h3>
-          <p>В боте работает методика TerraLogicX 6.3. Её автор — <strong>Алексей Тихомиров</strong>, юрист с опытом в земельном и градостроительном праве. Если ключевых данных не хватает, отчёт объясняет причину и не выдаёт балл.</p>
+          <p>В боте работает методика TerraLogicX 6.6. Её автор — <strong>Алексей Тихомиров</strong>, юрист с опытом в земельном и градостроительном праве. Если ключевых данных не хватает, отчёт объясняет причину и не выдаёт балл.</p>
         </article>
       </div>
 
@@ -696,7 +696,7 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
         </details>
         <details>
           <summary id="service-question-10">Кто готовит отчёт?</summary>
-          <p>TerraLogicX автоматически собирает и сопоставляет доступные данные, а оценку рассчитывает по методике TerraLogicX 6.3, разработанной юристом Алексеем Тихомировым. Это автоматизированная экспресс-проверка, а не индивидуальное заключение юриста.</p>
+          <p>TerraLogicX автоматически собирает и сопоставляет доступные данные, а оценку рассчитывает по методике TerraLogicX 6.6, разработанной юристом Алексеем Тихомировым. Это автоматизированная экспресс-проверка, а не индивидуальное заключение юриста.</p>
         </details>
         <details>
           <summary id="service-question-11">Можно начать проверку без кадастрового номера?</summary>
@@ -1010,6 +1010,39 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
     try{ var url = new URL(/^https?:\/\//i.test(val) ? val : 'https://' + val); return ['http:', 'https:'].indexOf(url.protocol) >= 0 && url.hostname.indexOf('.') > 0 && !url.username && !url.password && !/\s/.test(val); }catch(e){ return false; }
   }
 
+  // === DEEP LINK С ДАННЫМИ УЧАСТКА ===
+  // start-параметр Telegram ограничен [A-Za-z0-9_-]: КН — с дефисами,
+  // точка в координатах — как «p», ссылка — через короткий код u_<code>.
+  function buildStartParam(val){
+    if(/^\d{2}:\d{2}:\d{6,7}:\d{1,6}$/.test(val)){
+      return 'kn_' + val.replace(/:/g, '-');
+    }
+    var coords = val.match(/^(-?\d{1,2}(?:\.\d+)?)\s*[,; ]\s*(-?\d{1,3}(?:\.\d+)?)$/);
+    if(coords){
+      return 'geo_' + coords[1].replace('.', 'p') + '_' + coords[2].replace('.', 'p');
+    }
+    return null; // ссылка — через shorten.php
+  }
+
+  async function shortenListing(url){
+    try{
+      var resp = await fetch('/api/shorten.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({url: url})
+      });
+      if(!resp.ok){ return null; }
+      var data = await resp.json();
+      return data && data.code ? 'u_' + data.code : null;
+    }catch(e){ return null; }
+  }
+
+  function setBotLinks(startParam){
+    var suffix = startParam ? '?start=' + encodeURIComponent(startParam) : '';
+    if(modalTgApp){ modalTgApp.href = 'tg://resolve?domain=' + BOT_USERNAME + suffix; }
+    if(modalTgWeb){ modalTgWeb.href = 'https://t.me/' + BOT_USERNAME + suffix; }
+  }
+
   async function copyToClipboard(text){
     if(navigator.clipboard && window.isSecureContext){
       try{ await navigator.clipboard.writeText(text); return true; }catch(e){}
@@ -1089,15 +1122,15 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
   var modalCopyHandle = document.getElementById('modal-copy-handle');
   var lastTriggerEl = null;
 
-  if(modalTgApp){ modalTgApp.href = 'tg://resolve?domain=' + BOT_USERNAME; }
-  if(modalTgWeb){ modalTgWeb.href = 'https://t.me/' + BOT_USERNAME; }
+  setBotLinks(null);
   [modalTgApp, modalTgWeb].forEach(function(link){
     if(link){ link.addEventListener('click', function(){ sendGoal('telegram_click', {has_parcel: !!lastSubmittedValue}); }); }
   });
 
-  function openBotModal(queryValue, copiedOk, triggerEl){
+  function openBotModal(queryValue, copiedOk, triggerEl, startParam){
     lastTriggerEl = triggerEl || document.activeElement;
     lastSubmittedValue = queryValue || '';
+    setBotLinks(startParam || null);
     if(queryValue && modalCopiedBox && modalQueryVal){
       modalCopiedBox.hidden = false;
       modalQueryVal.textContent = queryValue;
@@ -1197,6 +1230,12 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
 
       var copiedOk = await copyToClipboard(val);
 
+      // deep link с данными: КН/координаты — напрямую, ссылка — через код
+      var startParam = buildStartParam(val);
+      if(startParam === null && /^https?:\/\//i.test(val)){
+        startParam = await shortenListing(val);
+      }
+
       if(isAutomated){
         setVisitParams({bot_detected: 1});
         sendGoal('bot_trap', {place: place});
@@ -1212,7 +1251,7 @@ footer{border-top:1px solid var(--line);background:var(--paper)}
         sendOptionalLog(val);
       }
 
-      openBotModal(val, copiedOk, form.querySelector('button[type="submit"]'));
+      openBotModal(val, copiedOk, form.querySelector('button[type="submit"]'), startParam);
     });
   });
 
