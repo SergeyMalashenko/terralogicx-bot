@@ -37,6 +37,9 @@ class Settings:
     # URL callback-сервера promo-сервиса (кнопки «Опубликовать»/«Пропустить»
     # в группе поддержки); пусто — promo-кнопки отвечают ошибкой
     promo_callback_url: str | None = None
+    # resolve-эндпоинт shortener'а лендинга (u_<код> → ссылка); пусто —
+    # короткие ссылки не разворачиваются
+    landing_resolve_url: str | None = "https://terralogicx.com/api/resolve.php"
 
     @property
     def payments_enabled(self) -> bool:
@@ -126,5 +129,10 @@ class Settings:
                 or "assets/TerraLogicX_Public_Offer.md"
             ).strip(),
             promo_callback_url=(source.get("PROMO_CALLBACK_URL") or "").strip()
+            or None,
+            landing_resolve_url=(
+                source.get("LANDING_RESOLVE_URL")
+                or "https://terralogicx.com/api/resolve.php"
+            ).strip()
             or None,
         )

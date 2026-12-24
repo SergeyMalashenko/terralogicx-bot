@@ -18,12 +18,14 @@ from terralogic_bot.errors import (
     TerraLogicUnavailable,
 )
 from terralogic_bot.handlers import (
+    COORDS_ACCEPTED_TEXT,
     DUPLICATE_TEXT,
     FAILED_TEXT,
     FEEDBACK_FAILED_TEXT,
     FEEDBACK_SAVED_TEXT,
     HELP_TEXT,
     INVALID_TEXT,
+    LANDING_CODE_FAILED_TEXT,
     LISTING_ACCEPTED_TEXT,
     LISTING_FAILED_TEXT,
     NOT_COLLECTED_TEXT,
@@ -1425,3 +1427,94 @@ async def test_promo_decision_ignores_garbage(tmp_path):
     query = FakeCallbackQuery("promo:boom:x")
     await _callback_handler(router, "promo_decision")(query)
     assert query.answered == [None]
+
+
+async def test_start_with_landing_kn_payload_runs_parcel_flow(tmp_path):
+    """Deep-link лендинга ?start=kn_<КН> — сразу пайплайн, без приветствия."""
+    from types import SimpleNamespace
+
+    client = FakeClient()
+    router = build_router(client, _settings(tmp_path))
+    message = FakeMessage("/start")
+    command = SimpleNamespace(args="kn_" + KN.replace(":", "-"))
+    await _handler(router, "start")(message, command)
+    await _wait_for(lambda: len(message.documents) == 1)
+
+    assert client.calls == [KN]
+    assert message.answers[0].startswith(f"Принял участок {KN}")
+    assert START_TEXT not in message.answers
+
+
+async def test_start_with_landing_geo_payload_runs_parcel_flow(tmp_path):
+    """Deep-link лендинга ?start=geo_<lat>_<lon> — пайплайн координат."""
+    from types import SimpleNamespace
+
+    client = FakeClient()
+    router = build_router(client, _settings(tmp_path))
+    message = FakeMessage("/start")
+    command = SimpleNamespace(args="geo_55p488626_38p009447")
+    await _handler(router, "start")(message, command)
+
+    assert message.answers[0] == COORDS_ACCEPTED_TEXT
+    assert START_TEXT not in message.answers
+
+
+async def test_start_with_landing_code_resolves_and_runs(tmp_path, monkeypatch):
+    """?start=u_<код> — resolve через эндпоинт лендинга, затем пайплайн."""
+    from types import SimpleNamespace
+
+    from terralogic_bot import handlers as bot_handlers
+
+    resolved: list[str] = []
+
+    async def fake_resolve(resolve_url: str, code: str, **_kw):
+        resolved.append(code)
+        return "https://www.avito.ru/domodedovo/zemelnye_uchastki/uchastok_10_sot._izhs_8110049401"
+
+    monkeypatch.setattr(bot_handlers, "resolve_landing_code", fake_resolve)
+    client = FakeClient()
+    router = build_router(client, _settings(tmp_path))
+    message = FakeMessage("/start")
+    command = SimpleNamespace(args="u_ab12cd")
+    await _handler(router, "start")(message, command)
+
+    assert resolved == ["ab12cd"]
+    assert message.answers[0] == LISTING_ACCEPTED_TEXT
+    assert START_TEXT not in message.answers
+
+
+async def test_start_with_landing_code_resolve_failure(tmp_path, monkeypatch):
+    """Код не развернулся — пользователю текст ошибки, пайплайн не стартует."""
+    from types import SimpleNamespace
+
+    from terralogic_bot import handlers as bot_handlers
+
+    async def fake_resolve(resolve_url: str, code: str, **_kw):
+        return None
+
+    monkeypatch.setattr(bot_handlers, "resolve_landing_code", fake_resolve)
+    client = FakeClient()
+    router = build_router(client, _settings(tmp_path))
+    message = FakeMessage("/start")
+    command = SimpleNamespace(args="u_ab12cd")
+    await _handler(router, "start")(message, command)
+
+    assert message.answers == [LANDING_CODE_FAILED_TEXT]
+    assert client.calls == []
+
+
+def test_parse_landing_payload():
+    from terralogic_bot.landing import parse_landing_payload
+
+    assert parse_landing_payload("kn_50-04-0101601-896") == (
+        "text",
+        "50:04:0101601:896",
+    )
+    assert parse_landing_payload("geo_55p488626_38p009447") == (
+        "text",
+        "55.488626, 38.009447",
+    )
+    assert parse_landing_payload("u_ab12cd") == ("code", "ab12cd")
+    assert parse_landing_payload("promo_mos_obl") is None
+    assert parse_landing_payload(None) is None
+    assert parse_landing_payload("random_text") is None

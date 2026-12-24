@@ -43,6 +43,7 @@ from .errors import (
     SourceUnavailable,
     TerraLogicUnavailable,
 )
+from .landing import parse_landing_payload, resolve_landing_code
 from .legaldocs import resolve_offer_version
 from .models import CollectionStatus, ListingResolution
 from .payments import (
@@ -111,6 +112,12 @@ LISTING_ACCEPTED_TEXT = (
 
 COORDS_ACCEPTED_TEXT = (
     "Принял координаты.\n\nОпределяю участок по координатам и формирую экспресс-оценку."
+)
+
+LANDING_CODE_FAILED_TEXT = (
+    "Не удалось восстановить ссылку по короткому коду с сайта "
+    "(код устарел или ссылка недоступна).\n\n"
+    "Пришлите ссылку на объявление сообщением — проверю участок."
 )
 
 COORDS_FAILED_TEXT = (
@@ -915,13 +922,35 @@ def build_router(
         message: Message, command: CommandObject | None = None
     ) -> None:
         remember_user(quota, message.from_user)
+        args = command.args if command else None
         # deep-link от promo-сервиса (?start=promo_<slug>) — метка конверсии
-        tag = parse_promo_tag(command.args if command else None)
+        tag = parse_promo_tag(args)
         if tag is not None and message.from_user is not None:
             quota.record_promo_start(message.from_user.id, tag)
             LOGGER.info(
                 "promo start: user=%s tag=%s", message.from_user.id, tag
             )
+        # deep-link формы лендинга (?start=kn_/geo_/u_<код>) — сразу в
+        # пайплайн участка, без приветствия и демо-отчёта
+        landing = parse_landing_payload(args)
+        if landing is not None and tag is None:
+            kind, value = landing
+            user_id = message.from_user.id if message.from_user else 0
+            quota.record_promo_start(user_id, "landing")
+            LOGGER.info("landing start: user=%s kind=%s", user_id, kind)
+            if kind == "code":
+                if not settings.landing_resolve_url:
+                    await message.answer(LANDING_CODE_FAILED_TEXT)
+                    return
+                url = await resolve_landing_code(
+                    settings.landing_resolve_url, value
+                )
+                if url is None:
+                    await message.answer(LANDING_CODE_FAILED_TEXT)
+                    return
+                value = url
+            await _parcel_text_flow(message, value)
+            return
         await message.answer(START_TEXT)
         await _send_demo_report(message, settings.demo_report_path, demo_file_ids)
 
@@ -982,10 +1011,9 @@ def build_router(
             summary.case_id,
         )
 
-    @router.message(F.text)
-    async def cadastral(message: Message) -> None:
-        remember_user(quota, message.from_user)
-        text = message.text or ""
+    async def _parcel_text_flow(message: Message, text: str) -> None:
+        """Единый пайплайн ввода (КН/ссылка/координаты): текстовый ввод
+        и deep-link payload лендинга (kn_/geo_/u_)."""
         cadastral_number = parse_cadastral_number(text)
         listing_url = parse_listing_url(text)
         coordinates = parse_coordinates(text)
@@ -1062,6 +1090,11 @@ def build_router(
             coordinates=coordinates if cadastral_number is None else None,
             request_id=request_id,
         )
+
+    @router.message(F.text)
+    async def cadastral(message: Message) -> None:
+        remember_user(quota, message.from_user)
+        await _parcel_text_flow(message, message.text or "")
 
     @router.callback_query(F.data.startswith(f"{_FEEDBACK_PREFIX}:"))
     async def feedback(query: CallbackQuery) -> None:
