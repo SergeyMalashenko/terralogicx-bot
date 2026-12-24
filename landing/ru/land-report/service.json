@@ -1,0 +1,262 @@
+{
+  "name": "TerraLogicX — экспресс-проверка участка",
+  "url": "https://terralogicx.com/ru/land-report/",
+  "language": "ru",
+  "areaServed": "Московская область",
+  "checks": [
+    "Доступные ПЗЗ и параметры застройки",
+    "Выявленные охранные и другие зоны",
+    "Пересечения по доступным пространственным данным"
+  ],
+  "deliverables": [
+    "PDF-отчёт с доступными картами, выводами и рекомендациями",
+    "Предварительный балл только при достаточности данных"
+  ],
+  "prices": {
+    "currency": "RUB",
+    "firstReport": 500,
+    "firstReportCondition": "Один раз на аккаунт Telegram",
+    "subsequentReport": 3000,
+    "subscription": false
+  },
+  "delivery": "До 10 минут после подтверждения оплаты согласно условиям услуги",
+  "limitations": [
+    "Не проверяет продавца, долги и историю прав",
+    "Не заменяет инженерные изыскания и индивидуальное юридическое заключение",
+    "Не гарантирует согласование строительства",
+    "При недостатке данных балл не присваивается"
+  ],
+  "orderUrl": "https://t.me/terra_logic_x_bot",
+  "questionsUrl": "https://t.me/terra_logic_x",
+  "termsUrl": "https://terralogicx.com/ru/land-report/offer.html",
+  "privacyUrl": "https://terralogicx.com/ru/land-report/privacy.html",
+  "sampleReportUrl": "https://terralogicx.com/ru/land-report/assets/primer-otcheta.pdf",
+  "faq": [
+    {
+      "question": "Как узнать, входит ли участок в ЗОУИТ?",
+      "url": "https://terralogicx.com/ru/land-report/#land-situation-1",
+      "answer": "Найдите участок по кадастровому номеру на публичной карте НСПД и включите слой «Зоны с особыми условиями использования территорий» (ЗОУИТ). Сравните границы зоны с местом, где собираетесь строить дом. Даже узкая полоса может пересечь всю площадку под фундамент. Некоторые зоны по закону действуют ещё до внесения сведений в Единый государственный реестр недвижимости (ЕГРН). Поэтому одной выписки для проверки может быть недостаточно.",
+      "sources": [
+        {
+          "title": "Карта НСПД",
+          "url": "https://nspd.gov.ru/"
+        },
+        {
+          "title": "Закон № 342-ФЗ, ст. 26, ч. 8",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_304066/2f2f19d786e4d18472d3508871a9af6e482ad9ca/"
+        }
+      ],
+      "relatedLinks": []
+    },
+    {
+      "question": "Можно ли строить в охранной зоне газопровода?",
+      "url": "https://terralogicx.com/ru/land-report/#land-situation-2",
+      "answer": "Возводить новый жилой дом в охранной зоне распределительного или магистрального газопровода запрещено. Если зона занимает только часть участка, проверьте, поместится ли дом за её пределами с учётом расстояния до трубы и отступов от границ участка. В 2026 году Верховный суд отказал покупателю в требовании перенести газопровод. Сведений об охранной зоне в ЕГРН и ГПЗУ не было, но часть трубы была видна при осмотре. Газопровод построили законно ещё до возникновения прав покупателя на землю.",
+      "sources": [
+        {
+          "title": "Постановление № 878, пп. 7 и 14",
+          "url": "https://base.garant.ru/12121252/"
+        },
+        {
+          "title": "Постановление № 1083, пп. 3 и 4",
+          "url": "https://base.garant.ru/71764524/"
+        },
+        {
+          "title": "Определение ВС РФ от 13.10.2026 № 25-КГ26-7-К4",
+          "url": "https://vsrf.ru/lk/practice/stor_pdf/2575840"
+        }
+      ],
+      "relatedLinks": []
+    },
+    {
+      "question": "На каком расстоянии от газопровода можно строить?",
+      "url": "https://terralogicx.com/ru/land-report/#land-situation-3",
+      "answer": "Для подземного распределительного газопровода природного газа при давлении до 0,005 МПа включительно таблица В.1 СП 62.13330.2011 указывает минимум 2 м до фундамента. При давлении свыше 0,005 до 0,3 МПа включительно расстояние увеличивается до 4 м, а свыше 0,3 до 0,6 МПа включительно — до 7 м. Расстояние измеряют по горизонтали между ближайшими поверхностями трубы и фундамента. Например, если охранная зона заканчивается в двух метрах от оси трубы, а до фундамента требуется четыре метра от поверхности трубы, дом сразу за границей зоны размещать нельзя.",
+      "sources": [
+        {
+          "title": "СП 62.13330.2011, таблица В.1, строка 9",
+          "url": "https://kmdrus.ru/uploads/sp/%D0%A1%D0%9F_62.13330.2011.pdf#page=39"
+        },
+        {
+          "title": "Постановление № 878, п. 7",
+          "url": "https://base.garant.ru/12121252/"
+        },
+        {
+          "title": "Обзор Президиума ВС РФ от 23.06.2021, пп. 2–3",
+          "url": "https://www.vsrf.ru/documents/all/30130/"
+        }
+      ],
+      "relatedLinks": []
+    },
+    {
+      "question": "Можно ли строить дом на участке с водоохранной зоной?",
+      "url": "https://terralogicx.com/ru/land-report/#land-situation-4",
+      "answer": "В водоохранной зоне жилой дом можно построить при соблюдении требований к защите водоёма от загрязнения и других ограничений участка. Если место под дом входит ещё и в установленную зону затопления или подтопления, с 4 августа 2026 года новое строительство жилого дома там запрещено. У воды важно различать несколько границ. Например, береговая полоса водоёма общего пользования должна оставаться доступной для людей. Размещать на ней частный жилой дом нельзя.",
+      "sources": [
+        {
+          "title": "Водный кодекс РФ, ст. 65, ч. 15–17",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_60683/4c65ff0f232195d8dccc08535d2c3923d5b67f1c/"
+        },
+        {
+          "title": "Водный кодекс РФ, ст. 67.1, ч. 3",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_60683/a8d403a36309256c21781d6fb8209de9e0c128aa/"
+        },
+        {
+          "title": "ВС РФ о береговой полосе, 22.05.2026",
+          "url": "https://vsrf.ru/press_center/news/35897/"
+        }
+      ],
+      "relatedLinks": []
+    },
+    {
+      "question": "Можно ли строить жилой дом на приаэродромной территории?",
+      "url": "https://terralogicx.com/ru/land-report/#land-situation-5",
+      "answer": "Ответ зависит от того, в какие подзоны попадает место строительства. В первой и второй подзонах частный жилой дом размещать нельзя. В третьей ограничена высота объектов, а в седьмой из-за авиационного шума могут действовать запреты на строительство жилья. На одном участке могут одновременно действовать несколько ограничений. Если утверждены первые шесть подзон, до установления седьмой в предусмотренных законом случаях потребуется санитарно-эпидемиологическое заключение.",
+      "sources": [
+        {
+          "title": "Воздушный кодекс РФ, ст. 47, пп. 3, 3.2 и 5.5",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_13744/03a950aa974843b070ea5b67a2b9238c016b3d36/"
+        },
+        {
+          "title": "Разъяснения Росреестра от 02.07.2021",
+          "url": "https://www.consultant.ru/law/hotdocs/70362.html"
+        },
+        {
+          "title": "Пример решения Росавиации для Шереметьево",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_354889/3539e269674e61d1683f5f1fc75da7a91f9019e7/"
+        }
+      ],
+      "relatedLinks": []
+    },
+    {
+      "question": "Можно ли на участке ИЖС построить два дома?",
+      "url": "https://terralogicx.com/ru/land-report/#land-situation-6",
+      "answer": "Второй жилой дом можно рассматривать, если его допускают правила землепользования и застройки (ПЗЗ) для вашей территориальной зоны и оба дома соответствуют обязательным требованиям. Даже на большом участке местный регламент может разрешать только один жилой дом. В Подмосковье такое условие встречается в примечаниях к таблице разрешённых видов использования земли. Например, в опубликованном регламенте зоны Ж-2 в Химках оно отмечено звёздочкой рядом с кодом ИЖС 2.1.",
+      "sources": [
+        {
+          "title": "Градостроительный кодекс РФ, ст. 38",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_51040/312302f37ac9299771d2bf4f9b4bb797fb476948/"
+        },
+        {
+          "title": "Градостроительный кодекс РФ, ст. 51.1",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_51040/fe0cad704c69e3b97bf615f0437ecf1996a57677/"
+        },
+        {
+          "title": "Пример регламента Ж-2 в Химках, PDF",
+          "url": "https://easuz.mosreg.ru/Arip/api/Core/FileStorage/GetDownload?fileHash=4377199BCF279889DF0837D9BEF5513B&amp;fileName=%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82+%D0%96-2+%D0%9F%D0%97%D0%97+%D0%A5%D0%B8%D0%BC%D0%BA%D0%B8.pdf"
+        }
+      ],
+      "relatedLinks": []
+    },
+    {
+      "question": "Что нужно проверить перед покупкой земельного участка?",
+      "url": "https://terralogicx.com/ru/land-report/#land-situation-7",
+      "answer": "До внесения аванса выясните, вправе ли продавец распоряжаться землёй и сможете ли вы разместить на участке запланированный дом. Начните с актуальной выписки из ЕГРН, документов продавца и градостроительного плана земельного участка (ГПЗУ). Продавец обязан сообщить об известных ему ограничениях использования земли и обременениях. Если в ЕГРН нет сведений о местоположении границ участка, регистрацию перехода права по договору купли-продажи приостановят.",
+      "sources": [
+        {
+          "title": "Земельный кодекс РФ, ст. 37, п. 1",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_33773/a6731a600477e47bcc4b0eeff36d4fb6646a518b/"
+        },
+        {
+          "title": "Закон № 218-ФЗ, ст. 26, ч. 1, п. 21.1",
+          "url": "https://www.consultant.ru/document/Cons_doc_LAW_182661/f10dc2166d2e834a0086658226e2f96fb5f1cb5f/"
+        },
+        {
+          "title": "Пленум ВС РФ № 44 от 12.12.2023, пп. 21–22",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_464555/"
+        }
+      ],
+      "relatedLinks": []
+    },
+    {
+      "question": "Сколько стоит проверить участок перед покупкой?",
+      "url": "https://terralogicx.com/ru/land-report/#land-situation-8",
+      "answer": "Первый экспресс-отчёт TerraLogicX стоит 500 ₽ — скидка действует один раз на аккаунт Telegram. Последующие отчёты стоят 3 000 ₽ за участок, без подписок и автосписаний. В отчёт входят карта выявленных ограничений и рекомендации по дальнейшей проверке. Предварительный балл по 100-балльной шкале выставляется только при достаточности данных; иначе отчёт объясняет, каких сведений не хватает, без присвоения балла. В стоимость отчёта за 3 000 ₽ включён один разбор готового отчёта с юристом до 15 минут (в первый отчёт за 500 ₽ разбор не входит); для записи напишите  @terra_logic_x  в Telegram. Время и способ связи согласуются в переписке. Публичной картой НСПД можно пользоваться бесплатно. Правообладатель также может бесплатно получить ГПЗУ. В Подмосковье срок предоставления этой услуги составляет 14 рабочих дней. Если вы ещё выбираете землю, попросите продавца предоставить готовый документ.",
+      "sources": [
+        {
+          "title": "Градостроительный кодекс РФ, ст. 57.3, ч. 3 и 6",
+          "url": "https://www.consultant.ru/document/cons_doc_LAW_51040/fb76ce1fdb5356574b298a9dcdafcfc8fc6c937b/"
+        },
+        {
+          "title": "Правительство Московской области о выдаче ГПЗУ, 18.03.2026",
+          "url": "https://mosreg.ru/sobytiya/novosti/news-submoscow/zhiteli-podmoskovya-oformili-gpzu-pochti-16-tys-raz-s-nachala-goda/amp"
+        }
+      ],
+      "relatedLinks": [
+        {
+          "title": "@terra_logic_x",
+          "url": "https://t.me/terra_logic_x"
+        }
+      ]
+    }
+  ],
+  "consultation": {
+    "durationMinutesMax": 15,
+    "bookingUrl": "https://t.me/terra_logic_x",
+    "booking": "Для записи напишите @terra_logic_x в Telegram. Время и способ связи согласуются в переписке.",
+    "includedInReportPriceRUB": 3000,
+    "excludedFromFirstReportPriceRUB": 500
+  },
+  "tariffs": [
+    {
+      "priceRUB": 500,
+      "firstReportOnly": true,
+      "consultationIncluded": false
+    },
+    {
+      "priceRUB": 3000,
+      "consultationIncluded": true,
+      "consultationMinutesMax": 15
+    }
+  ],
+  "serviceId": "terralogicx-land-report-mo",
+  "version": "1.2",
+  "dateModified": "2026-12-24",
+  "inputs": [
+    "cadastral_number",
+    "coordinates",
+    "listing_url"
+  ],
+  "deliveryMinutesMax": 10,
+  "author": {
+    "name": "Алексей Тихомиров",
+    "url": "https://terralogicx.com/ru/experts/alexey-tikhomirov/"
+  },
+  "methodology": {
+    "name": "TerraLogicX",
+    "version": "6.3",
+    "url": "https://terralogicx.com/ru/methodology/",
+    "scoreMin": 0,
+    "scoreMax": 100,
+    "scoreRequired": false
+  },
+  "refundPolicy": {
+    "url": "https://terralogicx.com/ru/land-report/offer.html#refund"
+  },
+  "support": {
+    "botUrl": "https://t.me/terra_logic_x_bot",
+    "questionsAndConsultationUrl": "https://t.me/terra_logic_x"
+  },
+  "guides": [
+    "https://terralogicx.com/ru/guides/gas-pipeline-protection-zone/",
+    "https://terralogicx.com/ru/guides/check-land-by-cadastral-number/",
+    "https://terralogicx.com/ru/guides/check-zouit/",
+    "https://terralogicx.com/ru/guides/water-protection-zone/",
+    "https://terralogicx.com/ru/guides/flooding-zones/"
+  ],
+  "casesUrl": "https://terralogicx.com/ru/cases/",
+  "dataSourcesUrl": "https://terralogicx.com/ru/data-sources/",
+  "provider": {
+    "name": "ООО «ИНТЕЛЛЕКТУАЛЬНЫЕ СИСТЕМЫ»",
+    "inn": "5260484313",
+    "ogrn": "1225200022563"
+  },
+  "businessUrl": "https://terralogicx.com/ru/developers/",
+  "cases": [
+    "https://terralogicx.com/ru/cases/forest-recreation/",
+    "https://terralogicx.com/ru/cases/territory-restrictions/",
+    "https://terralogicx.com/ru/cases/zoning-lease-dispute/",
+    "https://terralogicx.com/ru/cases/forest-fire-refusal/",
+    "https://terralogicx.com/ru/cases/resort-project-structure/"
+  ]
+}

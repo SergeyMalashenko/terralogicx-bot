@@ -1,0 +1,1276 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка участка перед покупкой в МО — TerraLogicX</title>
+<meta name="description" content="Проверка участка в Московской области: ПЗЗ, охранные зоны и PDF-отчёт. Первый отчёт — 500 ₽, последующие — 3 000 ₽. Разбор с юристом включён в отчёт за 3 000 ₽.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<link rel="canonical" href="https://terralogicx.com/ru/land-report/">
+<meta property="og:url" content="https://terralogicx.com/ru/land-report/">
+<meta property="og:image" content="https://terralogicx.com/ru/land-report/assets/og-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TerraLogicX — экспресс-проверка участка в Московской области перед покупкой">
+<meta property="og:title" content="Экспресс-проверка участка в Московской области — TerraLogicX">
+<meta property="og:description" content="Узнайте до задатка, какие охранные зоны и местные ПЗЗ действуют на участке в Подмосковье. Первый отчёт — 500 ₽, готовность до 10 минут, разбор с юристом до 15 минут включён только в отчёт за 3 000 ₽.">
+<style>
+:root{
+  --ink:#071e29;
+  --muted:#425961;
+  --paper:#f6f5ee;
+  --white:#ffffff;
+  --line:#d7e0da;
+  --mint:#12e8ad;
+  --cyan:#00cce7;
+  --green:#006451;
+  --pale:#e5f1ea;
+  --danger:#b42318;
+  --danger-bg:#fef3f2;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.6 Arial,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #007866;outline-offset:3px}
+.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+
+/* Header */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
+.nav img{width:150px}
+.nav nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.nav nav a,footer a{text-decoration:none}
+.nav nav a:hover,footer a:hover{text-decoration:underline}
+
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.1;letter-spacing:-.035em}
+h1{font-size:clamp(30px,3.8vw,50px);max-width:19ch}
+h2{font-size:clamp(28px,3.6vw,46px)}
+h3{font-size:22px}
+
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
+.hero,.closing{color:var(--white);background:var(--ink)}
+.hero .eyebrow,.closing .eyebrow{color:var(--mint)}
+
+/* Hero */
+.hero-grid{display:grid;grid-template-columns:1.18fr .92fr;gap:clamp(24px,4vw,52px);align-items:start;padding:clamp(28px,4.2vw,54px) 0}
+.hero-copy>p:not(.eyebrow){color:#d8e6e5;max-width:56ch;margin-top:14px;font-size:18px;line-height:1.5}
+
+/* Interactive Widget */
+.widget{margin-top:24px;background:#ffffff0f;border:1px solid #ffffff30;border-radius:14px;padding:16px}
+.closing .widget{max-width:680px;margin-top:26px}
+.widget-label{display:block;font-size:14px;font-weight:700;color:#e6f2f1;margin-bottom:10px}
+.widget-row{display:flex;gap:10px;align-items:stretch}
+.widget-input{
+  flex:1;
+  min-width:0;
+  min-height:52px;
+  padding:12px 15px;
+  border:1px solid #ffffff45;
+  border-radius:8px;
+  background:var(--white);
+  color:var(--ink);
+  font-size:16px;
+}
+.widget-input::placeholder{color:#5e737a}
+.widget-input.is-invalid{border-color:#fda29b;background:#fffafa}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:50px;
+  padding:11px 20px;
+  border:1px solid transparent;
+  border-radius:8px;
+  font-weight:700;
+  text-decoration:none;
+  line-height:1.25;
+  cursor:pointer;
+  text-align:center;
+  transition:background-color .15s ease,border-color .15s ease;
+}
+.btn-primary{background:var(--mint);color:var(--ink)}
+.btn-primary:hover{background:#83f5d6}
+.btn-ghost{background:transparent;border-color:currentColor}
+.btn-ghost:hover{background:#12e8ad20}
+.btn-dark-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-dark-ghost:hover{background:var(--pale)}
+.widget-hint{margin-top:9px;font-size:13px;color:#b8cecd;line-height:1.45}
+.widget-error{display:none;margin-top:10px;padding:9px 12px;border-radius:8px;background:var(--danger-bg);color:var(--danger);font-size:14px;font-weight:700}
+.widget-error.is-visible{display:block}
+.widget-alt{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;font-size:14px;color:#c9dedc}
+.link-plain{
+  background:none;
+  border:0;
+  padding:0;
+  cursor:pointer;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  color:var(--mint);
+  font-size:inherit;
+  text-align:left;
+}
+.link-plain:hover{color:#83f5d6}
+.link-plain-dark{color:var(--green)}
+.link-plain-dark:hover{color:var(--ink)}
+.hp-field{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+
+.facts{margin-top:18px;font-size:15px!important;line-height:1.55;color:#d8e6e5}
+.facts strong{color:var(--white)}
+.facts .disclaimer{display:block;margin-top:6px;font-size:14px;color:#b4cac9}
+
+/* Hero Preview Card */
+.preview-card{border:1px solid #ffffff30;border-radius:16px;padding:22px;background:#0d2b39}
+.preview-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid #ffffff24}
+.preview-badge{display:inline-block;padding:4px 10px;border-radius:999px;background:#12e8ad24;color:var(--mint);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.preview-time{font-size:13px;color:#c5dbda}
+.preview-card h2{font-size:23px;line-height:1.2;margin-top:16px;color:var(--white)}
+.preview-list{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:11px}
+.preview-list li{padding:11px 13px;border-radius:10px;background:#ffffff0c;border:1px solid #ffffff1a;font-size:14px;line-height:1.45;color:#e4efee}
+.preview-list strong{display:block;color:var(--white);margin-bottom:2px;font-size:15px}
+.preview-footer{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.preview-note{font-size:13px;color:#b4cac9;margin-top:12px}
+
+/* Stripes & Sections */
+.stripe{border-bottom:1px solid var(--line);background:var(--pale)}
+.stripe .wrap{padding:16px 0;font-weight:700;font-size:16px}
+.section{padding:clamp(44px,6.5vw,82px) 0}
+.section h2{max-width:25ch}
+.lead{color:var(--muted);margin-top:12px;max-width:58ch;font-size:18px}
+.white{background:var(--white)}
+.method{background:var(--pale);border-block:1px solid var(--line)}
+
+/* Grids & Cards */
+.cards-4{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cards-3{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cards-2{margin-top:28px;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--white);padding:22px}
+.card .num{display:block;color:var(--green);font:700 13px/1 monospace;margin-bottom:16px;letter-spacing:.04em}
+.card h3{margin-bottom:10px}
+.card p,.card ul{color:var(--muted);font-size:15px;line-height:1.55}
+.card ul{padding-left:18px;margin:10px 0 0}
+.card li+li{margin-top:6px}
+.card-accent{border-color:#00645166;background:#f9fcfa}
+
+/* Case section */
+.case-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(28px,4.5vw,60px);align-items:center}
+.case-evidence{display:grid;gap:14px}
+.evidence,.pzz-evidence{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--paper);max-width:480px}
+.pzz-evidence{background:var(--white)}
+.evidence img,.pzz-evidence img{width:100%;border-radius:7px}
+.evidence figcaption,.pzz-evidence figcaption{font-size:14px;padding:8px 2px 0;color:var(--muted)}
+.score{display:inline-flex;gap:12px;align-items:center;background:var(--pale);border-radius:8px;padding:9px 14px;margin-top:16px}
+.score strong{font-size:22px;color:var(--ink)}
+.case-copy>p:not(.eyebrow){color:var(--muted);margin-top:14px}
+.case-copy ul{padding-left:20px;margin:16px 0 0}
+.case-copy li+li{margin-top:8px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+
+/* Two-stage filter */
+.stage-badge{display:inline-block;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+.stage-1{background:var(--pale);color:var(--green)}
+.stage-2{background:#eef1f3;color:var(--ink)}
+
+/* Comparison table */
+.table-wrap{margin-top:28px;overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--white)}
+table.compare{width:100%;border-collapse:collapse;min-width:760px;font-size:15px;line-height:1.5}
+table.compare th,table.compare td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.compare thead th{background:var(--pale);color:var(--ink);font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+table.compare tbody tr:last-child td{border-bottom:0}
+table.compare tr.is-us{background:#f2fbf7}
+table.compare tr.is-us td:first-child{font-weight:700;color:var(--green)}
+
+/* Trust grid */
+.trust-grid{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.trust-box{border:1px solid var(--line);border-radius:12px;background:var(--white);padding:22px}
+.trust-box h3{font-size:20px;margin-bottom:10px}
+.trust-box p,.trust-box ul{color:var(--muted);font-size:15px;line-height:1.55}
+.trust-box ul{padding-left:20px;margin:10px 0}
+.trust-box li+li{margin-top:6px}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(24px,4.5vw,56px);align-items:start}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-size:18px;font-weight:700;line-height:1.4;padding:3px 4px 3px 0}
+details p{margin:10px 0 0;color:var(--muted);font-size:16px}
+
+/* Closing */
+.closing .wrap{padding:clamp(44px,6vw,72px) 0}
+.closing h2{max-width:25ch}
+.closing-lead{margin-top:14px;color:#d8e6e5;max-width:60ch;font-size:18px}
+.closing-note{margin-top:16px;font-size:14px;color:#b4cac9}
+.closing-note a{text-decoration:underline}
+
+/* Footer */
+footer{border-top:1px solid var(--line);background:var(--paper)}
+.footer-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:24px;padding:30px 0;font-size:14px;color:var(--muted)}
+.footer-brand img{width:125px;margin-bottom:10px}
+.footer-col h4{margin:0 0 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.footer-col p{margin:0 0 6px}
+.footer-links{display:flex;flex-direction:column;gap:6px}
+.footer-links a{text-decoration:underline;text-underline-offset:3px}
+
+/* Modal Helper */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:rgba(7,30,41,.72);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px;
+}
+.modal-backdrop.is-open{display:flex}
+.modal-dialog{
+  width:min(620px,100%);
+  max-height:92vh;
+  overflow-y:auto;
+  background:var(--white);
+  color:var(--ink);
+  border-radius:16px;
+  padding:26px;
+  position:relative;
+  box-shadow:0 20px 50px rgba(0,0,0,.35);
+}
+.modal-close{
+  position:absolute;
+  top:14px;
+  right:14px;
+  width:38px;
+  height:38px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  cursor:pointer;
+  font-size:22px;
+  line-height:1;
+}
+.modal-close:hover{background:var(--pale)}
+.modal-title{font-size:24px;line-height:1.18;padding-right:40px}
+.modal-copied-box{margin-top:16px;padding:14px;border-radius:10px;background:var(--pale);border:1px solid #00645140}
+.modal-copied-status{font-size:13px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.04em}
+.modal-query-val{margin-top:6px;font-family:monospace;font-size:15px;word-break:break-all;background:var(--white);padding:8px 10px;border-radius:6px;border:1px solid var(--line)}
+.modal-body-grid{margin-top:18px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.modal-actions{display:grid;gap:10px}
+.modal-qr{text-align:center;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);width:170px}
+.modal-qr img{width:144px;height:144px;margin:0 auto 8px}
+.modal-qr span{display:block;font-size:12px;line-height:1.35;color:var(--muted)}
+.modal-fallback-note{margin-top:14px;font-size:13px;color:var(--muted);line-height:1.45}
+
+/* Cookie Banner (152-FZ) */
+.cookie-banner{
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  z-index:900;
+  width:min(460px,calc(100% - 32px));
+  background:var(--white);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:13px 16px;
+  box-shadow:0 12px 30px rgba(7,30,41,.22);
+  display:none;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
+  font-size:13px;
+  line-height:1.42;
+}
+.cookie-banner.is-visible{display:flex}
+.cookie-banner a{color:var(--green);text-decoration:underline}
+.cookie-btns{display:flex;gap:8px;width:100%}
+.cookie-btns .btn{flex:1}
+.btn-sm{min-height:36px;padding:6px 12px;font-size:13px}
+
+@media(max-width:960px){
+  .cards-4{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:820px){
+  .hero-grid,.case-grid,.faq-grid,.trust-grid,.footer-grid,.cards-2{grid-template-columns:1fr}
+  .cards-3{grid-template-columns:1fr}
+  .nav nav{gap:14px}
+}
+@media(max-width:768px){
+  .modal-body-grid{grid-template-columns:1fr}
+  .modal-qr{display:none}
+}
+@media(max-width:560px){
+  .cards-4{grid-template-columns:1fr}
+  .widget-row{flex-direction:column}
+  .widget-row .btn{width:100%}
+  .nav nav a:nth-child(1),.nav nav a:nth-child(2){display:none}
+}
+@media(max-width:430px){
+  .wrap{width:calc(100% - 32px)}
+  .nav img{width:125px}
+  .nav nav{font-size:15px}
+  .actions .btn{width:100%}
+  .score{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+#situacii aside{margin:18px 0;padding:14px;border-left:3px solid var(--green);background:var(--paper)}#situacii aside strong{display:block;margin-bottom:8px}#situacii aside a{display:block;margin:8px 0;overflow-wrap:anywhere}#situacii article{padding:0 4px 18px}#service-facts dl{display:grid;grid-template-columns:minmax(110px,1fr) 3fr;gap:12px 24px}#service-facts dt,#service-facts dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}.analytics-settings{display:block;margin:10px auto 24px;padding:10px 16px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;cursor:pointer}.cookie-banner{position:static;margin:0;border-radius:0;max-width:none;width:100%;padding:12px 20px;font-size:13px;box-shadow:none}.cookie-banner.is-visible{display:flex}.cookie-banner .btn{padding:8px 12px}.mobile-price{display:none}@media(max-width:560px){#service-facts dl{grid-template-columns:1fr;gap:0}#service-facts dt{border:0;padding-bottom:0}#service-facts dd{padding-top:4px}.cookie-banner.is-visible{flex-direction:column;align-items:stretch;gap:8px}.mobile-price{display:block;font-weight:700;color:var(--green);margin:8px 0}}
+
+#service-facts,.section-info-card{scroll-margin-top:20px}.section-info-card .wrap{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--paper)}@media(max-width:560px){.nav a{min-height:44px;display:inline-flex;align-items:center}}
+
+#cookie-banner{background:var(--paper);color:var(--ink);border:0;border-bottom:1px solid var(--line);justify-content:center;align-items:center;gap:8px 16px;padding:6px 12px;text-align:center}#cookie-banner .cookie-btns{display:flex;gap:8px}#cookie-banner .btn{background:transparent;color:var(--ink);border:1px solid var(--line);min-height:36px} @media(max-width:560px){#cookie-banner.is-visible{align-items:center;gap:4px}.hero #hero-subtitle{margin-block:8px 12px}.hero h1{margin-bottom:8px}.hero #hero-subtitle{font-size:15px;line-height:1.4}.mobile-price{line-height:1.3}}
+.site-nav-desktop{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;font-size:14px}.site-nav-mobile{display:none}.site-nav a{min-height:44px;display:inline-flex;align-items:center}.site-nav-mobile summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:8px 14px;border:1px solid var(--line);border-radius:8px}.site-nav-mobile>div{position:absolute;right:16px;top:68px;z-index:30;background:#fff;color:#071E29;box-shadow:0 8px 28px #071e2926;border:1px solid #d6e2de;border-radius:12px;padding:12px;min-width:235px;display:flex;flex-direction:column}.nav{position:relative}@media(max-width:900px){.site-nav-desktop{display:none}.site-nav-mobile{display:block}.nav nav a{display:inline-flex!important}}</style>
+<link rel="icon" type="image/svg+xml" href="/ru/land-report/assets/favicon.svg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://terralogicx.com/ru/land-report/#provider", "name": "TerraLogicX", "legalName": "ООО «ИНТЕЛЛЕКТУАЛЬНЫЕ СИСТЕМЫ»", "taxID": "5260484313", "email": "terralogicx@yandex.com", "url": "https://terralogicx.com/ru/land-report/"}, {"@type": "Service", "@id": "https://terralogicx.com/ru/land-report/#service", "name": "Экспресс-проверка градостроительных ограничений земельного участка", "serviceType": "Автоматизированная проверка ПЗЗ и охранных зон", "description": "Предварительный анализ доступных градостроительных данных. Не заменяет проверку продавца и индивидуальное юридическое заключение.", "url": "https://terralogicx.com/ru/land-report/", "provider": {"@id": "https://terralogicx.com/ru/land-report/#provider"}, "areaServed": {"@type": "AdministrativeArea", "name": "Московская область"}, "offers": [{"@type": "Offer", "name": "Первый отчёт — один раз на аккаунт Telegram", "price": "500", "priceCurrency": "RUB", "url": "https://terralogicx.com/ru/land-report/", "description": "PDF без разбора с юристом"}, {"@type": "Offer", "name": "Последующий отчёт по участку", "price": "3000", "priceCurrency": "RUB", "url": "https://terralogicx.com/ru/land-report/", "description": "PDF и один разбор с юристом до 15 минут"}]}, {"@type": "Person", "@id": "https://terralogicx.com/ru/land-report/#author", "name": "Алексей Тихомиров", "jobTitle": "Юрист", "url": "https://terralogicx.com/ru/land-report/#author"}]}</script>
+<link rel="alternate" type="application/json" href="/ru/land-report/service.json" title="Сведения об услуге TerraLogicX"></head>
+<body>
+
+<header class="wrap nav">
+  <a href="#top" aria-label="TerraLogicX — начало страницы">
+    <img src="assets/logo.svg" alt="TerraLogicX" width="158" height="54">
+  </a>
+  <nav class="site-nav" aria-label="Основная навигация"><div class="site-nav-desktop"><a href="/ru/land-report/">Проверка участка</a><a href="/ru/developers/">Для бизнеса</a><a href="/ru/guides/">Инструкции</a><a href="/ru/cases/">Правовые разборы</a><a href="/ru/methodology/">Методика</a><a href="/ru/data-sources/">Источники</a><a href="/ru/experts/alexey-tikhomirov/">Автор</a></div><details class="site-nav-mobile"><summary>Меню</summary><div><a href="/ru/land-report/">Проверка участка</a><a href="/ru/developers/">Для бизнеса</a><a href="/ru/guides/">Инструкции</a><a href="/ru/cases/">Правовые разборы</a><a href="/ru/methodology/">Методика</a><a href="/ru/data-sources/">Источники</a><a href="/ru/experts/alexey-tikhomirov/">Автор</a></div></details></nav>
+</header>
+<div class="cookie-banner" id="cookie-banner" role="region" aria-label="Уведомление об использовании файлов cookie">
+  <div>
+    Cookie для Яндекс.Метрики. <a href="privacy.html">Политика</a> · <a href="consent.html">Согласие</a>.
+  </div>
+  <div class="cookie-btns">
+    <button type="button" class="btn btn-dark-ghost btn-sm" id="cookie-accept">Принять</button>
+    <button type="button" class="btn btn-dark-ghost btn-sm" id="cookie-decline">Отклонить</button>
+  </div>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Экспресс-проверка участка · Московская область</p>
+        <h1 id="hero-title">Можно ли построить дом на выбранном участке?</h1>
+        <p class="mobile-price">Первый отчёт — 500 ₽ · последующие — 3 000 ₽</p><p id="hero-subtitle">Проверим местные правила застройки и выявленные ограничения. Покажем, что уточнить до покупки и какие документы запросить у продавца.</p>
+
+        <form class="widget" data-tlx-widget="hero" novalidate>
+          <label class="widget-label" for="hero-query">Введите кадастровый номер участка (МО), координаты или ссылку на объявление</label>
+          <input type="text" name="company_website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="widget-row">
+            <input
+              id="hero-query"
+              name="query"
+              type="text"
+              class="widget-input ym-disable-keys"
+              placeholder="50:04:0101601:896, координаты или ссылка"
+              autocomplete="off"
+              inputmode="text"
+            >
+            <button type="submit" class="btn btn-primary">Проверить в Телеграм-боте ↗</button>
+          </div>
+          <p class="widget-hint">Например: <code>50:04:0101601:896</code>, координаты <code>56.345, 37.512</code> или ссылка на объявление. Бот определит кадастровый номер бесплатно до оплаты.</p>
+          <div class="widget-error" role="alert"></div>
+          <div class="widget-alt">
+            <button type="button" class="link-plain" data-open-bot="hero_no_num">Нет номера под рукой? Открыть бота и сохранить на потом</button>
+          </div>
+        </form><noscript><p><a href="https://t.me/terra_logic_x_bot">Открыть бота для заказа отчёта</a>. Скопируйте данные участка и отправьте их боту вручную.</p></noscript>
+
+        <p class="facts">
+          <strong>Первый отчёт — 500 ₽. Последующие — 3 000 ₽ за участок. Разбор с юристом до 15 минут включён только в отчёт за 3 000 ₽.</strong><br>
+          Скидка на первый отчёт действует один раз на аккаунт Телеграм без подписок и автосписаний. Отчёт в боте — до 10 минут после подтверждения оплаты.
+          <span class="disclaimer">Автоматизированная экспресс-проверка градостроительных ограничений, не индивидуальное заключение юриста и не проверка продавца.</span>
+        </p>
+      </div>
+
+      <aside class="preview-card" aria-label="Состав отчёта TerraLogicX">
+        <div class="preview-top">
+          <span class="preview-badge">Формат PDF-документ</span>
+          <span class="preview-time">Готовность до 10 минут</span>
+        </div>
+        <h2>Что вы получите в отчёте по вашему участку</h2>
+        <ul class="preview-list">
+          <li>
+            <strong>1. Карта участка и пересечений с зонами</strong>
+            Наглядная схема с границами участка и выявленными охранными, водоохранными и приаэродромными зонами.
+          </li>
+          <li>
+            <strong>2. Основные требования местных ПЗЗ</strong>
+            Территориальная зона, допустимые виды использования, отступы от границ и предельный процент застройки.
+          </li>
+          <li>
+            <strong>3. Предварительный балл (0–100) и статус</strong>
+            Понятный ориентир по методике 6.6 или честное пояснение, каких ключевых сведений не хватает.
+          </li>
+          <li>
+            <strong>4. Список документов для продавца + 15 мин с юристом</strong>
+            Конкретный перечень бумаг, которые стоит запросить до задатка, и, в тарифе за 3 000 ₽, звонок для разбора готового отчёта.
+          </li>
+        </ul>
+        <div class="preview-footer">
+          <a class="btn btn-ghost" href="assets/primer-otcheta.pdf" target="_blank" rel="noopener" data-pdf-preview>Открыть пример отчёта (PDF) ↗</a>
+          <a class="link-plain" href="#primer">Разбор реального примера ↓</a>
+        </div>
+        <p class="preview-note">Пример реального отчёта по участку в с. Борисово открывается в 1 клик без регистрации.</p>
+      </aside>
+    </div>
+  </section>
+
+  <div class="stripe">
+    <div class="wrap">Сначала проверьте градостроительные ограничения. Если участок подходит под дом — вы будете точно знать, какие документы запросить у продавца до задатка.</div>
+  </div>
+
+  <section class="section" id="kak-rabotaet">
+    <div class="wrap">
+      <p class="eyebrow">Прозрачный процесс без оплаты вслепую</p>
+      <h2>Как проходит проверка за 4 шага</h2>
+      <div class="cards-4">
+        <article class="card">
+          <span class="num">01 / ВВОД ДАННЫХ</span>
+          <h3>Отправляете участок</h3>
+          <p>Вставляете кадастровый номер, координаты или ссылку на объявление о продаже в форму выше или напрямую в Телеграм-бот.</p>
+        </article>
+        <article class="card">
+          <span class="num">02 / ДО ОПЛАТЫ</span>
+          <h3>Бот находит участок бесплатно</h3>
+          <p>До списания денег бот определяет кадастровый номер и показывает найденный участок — вы подтверждаете, что проверяется именно он.</p>
+        </article>
+        <article class="card">
+          <span class="num">03 / ОТЧЁТ ЗА 10 МИН</span>
+          <h3>Получаете документ</h3>
+          <p>Разовая оплата 500 ₽ за первый отчёт (далее 3 000 ₽) без подписок и автосписаний. В течение 10 минут в чат приходит документ в формате PDF.</p>
+        </article>
+        <article class="card">
+          <span class="num">04 / РАЗБОР С ЮРИСТОМ</span>
+          <h3>Разбор — в отчёте за 3 000 ₽</h3>
+          <p>Для записи напишите <a href="https://t.me/terra_logic_x">@terra_logic_x</a> в Telegram. Время и способ связи согласуются в переписке.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white" id="chto-proveryaem">
+    <div class="wrap">
+      <p class="eyebrow">Слои и нормативы Московской области</p>
+      <h2>Какие скрытые риски стройки помогает выявить отчёт</h2>
+      <p class="lead">Наличие назначения ИЖС и застроенных соседних участков не гарантирует отсутствие ограничений. Сервис сопоставляет участок с доступными градостроительными данными МО.</p>
+      <div class="cards-3">
+        <article class="card">
+          <span class="num">01 / ГАЗ И СЕТИ</span>
+          <h3>Охранные зоны газопроводов и ЛЭП</h3>
+          <p>Показываем пересечения с зонами инженерных сетей и охранными полосами, которые могут уменьшить площадь для размещения дома или накладывать запрет на капитальное строительство.</p>
+        </article>
+        <article class="card">
+          <span class="num">02 / АЭРОПОРТЫ МО</span>
+          <h3>Приаэродромные территории</h3>
+          <p>Проверяем попадание в приаэродромные зоны (включая зоны Шереметьево, Домодедово, Внуково, Жуковского, Чкаловского) и связанные с ними требования к согласованию.</p>
+        </article>
+        <article class="card">
+          <span class="num">03 / ВОДА И САНИТАРНЫЕ ПОЯСА</span>
+          <h3>Водоохранные и защитные зоны</h3>
+          <p>Выявляем близость водных объектов и попадание в водоохранные и иные зоны с особыми условиями использования, влияющие на стройку и размещение септика.</p>
+        </article>
+        <article class="card">
+          <span class="num">04 / МЕСТНЫЕ ПЗЗ</span>
+          <h3>Территориальная зона и ВРИ</h3>
+          <p>Сверяем участок с доступными правилами землепользования и застройки городского округа: допускает ли территориальная зона размещение жилого дома.</p>
+        </article>
+        <article class="card">
+          <span class="num">05 / ГАБАРИТЫ ДОМА</span>
+          <h3>Отступы и процент застройки</h3>
+          <p>Приводим нормативные отступы от границ и предельный процент застройки из доступных ПЗЗ, чтобы заранее понять, поместится ли планируемый дом.</p>
+        </article>
+        <article class="card">
+          <span class="num">06 / ПЕРЕГОВОРЫ С ПРОДАВЦОМ</span>
+          <h3>Чек-лист документов до задатка</h3>
+          <p>Формируем перечень вопросов и документов, которые стоит запросить у продавца до внесения аванса, включая необходимость свежего ГПЗУ.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="primer">
+    <div class="wrap case-grid">
+      <div class="case-evidence">
+        <figure class="evidence">
+          <img src="assets/map.webp" width="900" height="900" loading="lazy" alt="Карта из отчёта: граница участка в Борисове и охранная зона газораспределительной сети">
+          <figcaption>Фрагмент отчёта от 04.11.2026 · предварительная схема · © OpenStreetMap contributors</figcaption>
+        </figure>
+        <figure class="pzz-evidence">
+          <img src="assets/pzz-borisovo.webp" width="852" height="194" loading="lazy" alt="Фрагмент отчёта: зона Ж-2, параметры застройки для ИЖС">
+          <figcaption>Фрагмент отчёта: местные ПЗЗ, стр. 2.</figcaption>
+        </figure>
+      </div>
+      <div class="case-copy">
+        <p class="eyebrow">Реальный пример · с. Борисово · 50:04:0101601:896</p>
+        <h2>ИЖС предусмотрено. Что меняет охранная зона?</h2>
+        <div class="score">
+          <strong>60/100</strong>
+          <span>Требует повышенного внимания</span>
+        </div>
+        <ul>
+          <li><strong>По местным ПЗЗ:</strong> участок в зоне Ж‑2. Для ИЖС в отчёте указаны отступ от границы 3 м и застройка до 40%.</li>
+          <li><strong>По карте:</strong> охранная зона газораспределительной сети проходит по краю участка.</li>
+        </ul>
+        <p><strong>Что уточнить до задатка:</strong> характеристики и трассу газопровода, границы зоны и возможность размещения выбранного дома с учётом применимых расстояний. Одного ВРИ для ИЖС недостаточно для вывода о допустимости проекта.</p><p><strong>Запросите:</strong> актуальный ГПЗУ, сведения об охранной зоне и технические данные газопровода у оператора.</p>
+        <p>Балл предварительный. Само пересечение не означает запрета строительства. В отчёте приведены ПЗЗ № 1910-П, редакция от 18.06.2026. Схема охранной зоны отражает данные примера от 04.11.2026, а не текущую проверку реестров.</p>
+        <div class="actions">
+          <a class="btn btn-dark-ghost" href="assets/primer-otcheta.pdf" target="_blank" rel="noopener" data-pdf-preview>Открыть полный отчёт (формат PDF) ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white" id="dva-etapa">
+    <div class="wrap">
+      <p class="eyebrow">Разумный порядок покупки земли</p>
+      <h2>Правило двух этапов: сначала проверьте землю, потом — продавца</h2>
+      <p class="lead">Мы честно не проверяем паспорт продавца, его долги, банкротство и историю сделок. Это задача другого этапа — и экономить стоит именно на правильной последовательности.</p>
+      <div class="cards-2">
+        <article class="card card-accent">
+          <span class="stage-badge stage-1">Этап 1 · Отбор вариантов до выезда и задатка</span>
+          <h3>TerraLogicX: градостроительный фильтр (500 ₽ · 10 мин)</h3>
+          <p>Когда вы выбираете из нескольких объявлений и продавец ещё не передал сканы паспорта и правоустанавливающих документов, вам нужно быстро отсеять неподходящие участки.</p>
+          <ul>
+            <li>Работает по ссылке на объявление, координатам или кадастровому номеру.</li>
+            <li>Выявляет ограничения ПЗЗ, охранные зоны и пробелы в доступных данных.</li>
+            <li>Показывает, какие документы требовать от продавца, если участок проходит фильтр.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="stage-badge stage-2">Этап 2 · Проверка сделки по 1 выбранному участку</span>
+          <h3>Профильный юрист по сделкам (стоимость и сроки зависят от задания)</h3>
+          <p>Когда вы убедились, что земля подходит под строительство дома, и готовы выходить на сделку, подключается индивидуальная правовая проверка продавца и договора.</p>
+          <ul>
+            <li>Проверка правоустанавливающих документов, паспорта продавца, долгов и банкротства.</li>
+            <li>Анализ истории переходов прав, судебных споров и условий договора купли-продажи.</li>
+            <li>Получение официального ГПЗУ через собственника и вынос границ на местности.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sravnenie">
+    <div class="wrap">
+      <p class="eyebrow">Сравнение подходов</p>
+      <h2>Зачем платить 500 ₽, если есть открытые карты и юристы?</h2>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Сравнение способов проверки участка">
+        <table class="compare">
+          <thead>
+            <tr>
+              <th>Способ проверки</th>
+              <th>Цена и срок</th>
+              <th>Нужен ли кадастровый номер</th>
+              <th>Что даёт на выходе</th>
+              <th>Главное ограничение</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Открытые государственные геопорталы и карты</td>
+              <td>Бесплатно · 1–3 часа разбора</td>
+              <td>Да, обязательно</td>
+              <td>Разрозненные картографические слои и перечни зон</td>
+              <td>Не принимают ссылки на объявления; трудно без опыта понять, критично ли пересечение для стройки</td>
+            </tr>
+            <tr>
+              <td>Автоматические боты и отчёты без человека</td>
+              <td>По условиям выбранного сервиса</td>
+              <td>Да, обязательно</td>
+              <td>Шаблонный файл с параметрами или базовыми зонами</td>
+              <td>Нет живого пояснения юриста: если на участке зона, вы остаётесь со сложным отчётом один на один</td>
+            </tr>
+            <tr>
+              <td>Полная проверка у земельного юриста / градаудит</td>
+              <td>Стоимость и сроки определяются индивидуально</td>
+              <td>Да + документы продавца</td>
+              <td>Глубокое правовое заключение и проверка продавца</td>
+              <td>Дорого и долго для первичного отсева нескольких вариантов до поездки и задатка</td>
+            </tr>
+            <tr class="is-us">
+              <td>TerraLogicX (экспресс + разбор юриста)</td>
+              <td>Первый отчёт — 500 ₽ (далее 3 000 ₽) · до 10 мин</td>
+              <td>Нет: подойдёт ссылка на объявление или координаты</td>
+              <td>Отчёт PDF (ПЗЗ, ЗОУИТ, карта, балл, чек-лист) + звонок с юристом до 15 мин в тарифе за 3 000 ₽</td>
+              <td>Не заменяет проверку собственника и истории прав перед самой сделкой</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section method" id="metodika">
+    <div class="wrap">
+      <p class="eyebrow">Как устроена проверка</p>
+      <h2>Универсальный чат-бот напишет текст. TerraLogicX проверит участок.</h2>
+      <div class="cards-3">
+        <article class="card">
+          <span class="num">01 / ДАННЫЕ</span>
+          <h3>Собираем сведения</h3>
+          <p>Используем доступные кадастровые сведения НСПД, материалы региональных геопорталов, местные ПЗЗ и картографические слои ограничений: охранных, водоохранных и приаэродромных зон. В отчёте указываем дату данных.</p>
+        </article>
+        <article class="card">
+          <span class="num">02 / ГЕОМЕТРИЯ</span>
+          <h3>Сопоставляем границы</h3>
+          <p>Проверяем, какие зоны пересекают именно ваш участок и какие требования удалось установить по доступным данным.</p>
+        </article>
+        <article class="card">
+          <span class="num">03 / МЕТОДИКА 6.6</span>
+          <h3>Оцениваем по методике</h3>
+          <p>В боте работает методика TerraLogicX 6.6. Её автор — <strong>Алексей Тихомиров</strong>, юрист с опытом в земельном и градостроительном праве. Если ключевых данных не хватает, отчёт объясняет причину и не выдаёт балл.</p>
+        </article>
+      </div>
+
+      <div class="trust-grid">
+        <div class="trust-box">
+          <h3>Как проходит включённый разбор</h3>
+          <p>Первый отчёт за 500 ₽ — без разбора с юристом. В стоимость отчёта за 3 000 ₽ включён один разбор результатов до 15 минут. Для записи напишите <a href="https://t.me/terra_logic_x">@terra_logic_x</a> в Telegram. Время и способ связи согласуются в переписке. Разбор поясняет готовый отчёт и помогает понять, какие документы запросить у продавца.</p>
+        </div>
+        <div class="trust-box">
+          <h3>Как читать предварительный балл</h3>
+          <p>При расчёте учитываем выявленные ограничения, площадь и форму участка, а также неизвестные условия подключения коммуникаций. Читайте балл вместе со статусом и причинами: <strong>60/100</strong> в отчёте по Борисову означает «Требует повышенного внимания».</p>
+          <ul>
+            <li><strong>Можно продолжить рассмотрение.</strong> По доступным данным можно перейти к следующему этапу проверки.</li>
+            <li><strong>Требует повышенного внимания.</strong> Есть существенное ограничение или неопределённость. Например, пересечение с зоной подтверждено, но её требования пока неясны. Это не означает запрета строительства.</li>
+            <li><strong>Недостаточно данных для отбора.</strong> Не удалось надёжно проверить ключевые сведения. Вместо балла отчёт объясняет, чего не хватает.</li>
+            <li><strong>Не соответствует заявленной цели.</strong> По подтверждённым данным участок не подходит для заявленной цели. Балл не выставляется.</li>
+          </ul>
+          <p>Балл помогает сравнивать участки. Он не показывает вероятность согласования и не подтверждает возможность строительства конкретного дома.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="section white section-info-card"><div class="wrap"><h2>Есть вопрос по услуге?</h2><p><a href="https://t.me/terra_logic_x" target="_blank" rel="noopener noreferrer">Задать вопрос в Telegram →</a></p><p>Проверка конкретного участка и подготовка отчёта — отдельная платная услуга.</p></div></section>
+<section class="section white section-info-card"><div class="wrap"><section class="note"><h2>Практика проверки земли</h2><p>Лесной режим, ПЗЗ, ограничения и судебные споры: пять правовых разборов.</p><p><a href="/ru/cases/">Открыть кейсы →</a></p></section></div></section><section class="section white section-info-card" id="author"><div class="wrap"><p class="eyebrow">Автор методики</p><h2>Алексей Тихомиров</h2><p><a href="/ru/experts/alexey-tikhomirov/">Опыт и специализация автора →</a></p><p>Юрист с более чем 20-летним опытом в недвижимости, девелопменте, энергетике и инфраструктурных проектах. Занимается земельно-имущественными вопросами, градостроительным аудитом, оформлением прав на участки и линейные объекты, публичными сервитутами и судебной защитой.</p><p>Разработал авторскую программу по земельному законодательству для обучения сотрудников ПАО «Газпром» в филиале НИУ ВШЭ.</p><p>Участвовал в экспертной работе по подготовке поправок в Земельный кодекс РФ в рамках комиссий Государственной Думы РФ.</p><p><a href="https://t.me/terra_logic_x">Задать вопрос Алексею в Telegram →</a></p></div></section><section class="section white section-info-card" id="service-facts"><div class="wrap"><h2>Коротко об услуге TerraLogicX</h2><p><a class="btn btn-primary" href="https://t.me/terra_logic_x_bot" target="_blank" rel="noopener noreferrer">Заказать отчёт в Telegram ↗</a></p><dl><dt><strong>Территория</strong></dt><dd>Московская область.</dd><dt><strong>Проверка</strong></dt><dd>Доступные ПЗЗ, параметры застройки и выявленные зоны ограничений.</dd><dt><strong>Результат</strong></dt><dd>PDF с выводами и рекомендациями. Балл — только при достаточности данных.</dd><dt><strong>Условия тарифов</strong></dt><dd>Первый отчёт за 500 ₽ — без разбора с юристом. В стоимость отчёта за 3 000 ₽ включён один разбор результатов до 15 минут.</dd><dt><strong>Цена и срок</strong></dt><dd>Первый отчёт — 500 ₽ один раз на аккаунт Telegram, последующие — 3 000 ₽. До 10 минут после подтверждения оплаты. Без подписок.</dd><dt><strong>Оплата</strong></dt><dd>Через Robokassa: банковской картой РФ или по СБП. После оплаты выдаётся кассовый чек.</dd><dt><strong>Консультация</strong></dt><dd>Первый отчёт за 500 ₽ — без разбора с юристом. В стоимость отчёта за 3 000 ₽ включён один разбор результатов до 15 минут. Для записи напишите <a href="https://t.me/terra_logic_x">@terra_logic_x</a> в Telegram. Время и способ связи согласуются в переписке.</dd><dt><strong>Ограничения</strong></dt><dd>Не проверяем продавца и историю прав. Не заменяем изыскания и не гарантируем согласование строительства.</dd></dl><p><a href="service.json">Сведения об услуге в JSON</a> · <a href="offer.html">Условия услуги</a> · <a href="https://t.me/terra_logic_x">Задать вопрос в Telegram</a></p><h3>Ответы по ситуациям</h3><ul><li><a href="#land-situation-1">Как узнать, входит ли участок в ЗОУИТ?</a></li><li><a href="#land-situation-2">Можно ли строить в охранной зоне газопровода?</a></li><li><a href="#land-situation-3">На каком расстоянии от газопровода можно строить?</a></li><li><a href="#land-situation-4">Можно ли строить дом на участке с водоохранной зоной?</a></li><li><a href="#land-situation-5">Можно ли строить жилой дом на приаэродромной территории?</a></li><li><a href="#land-situation-6">Можно ли на участке ИЖС построить два дома?</a></li><li><a href="#land-situation-7">Что нужно проверить перед покупкой земельного участка?</a></li><li><a href="#land-situation-8">Сколько стоит проверить участок перед покупкой?</a></li></ul></div></section>
+<section class="section white section-info-card"><div class="wrap"><h2>Инструкции и случаи</h2><p><a href="/ru/guides/gas-pipeline-protection-zone/">Газопровод на участке: что проверить до задатка →</a></p><p><a href="/ru/guides/">Все инструкции</a> · <a href="/ru/methodology/">Методика</a> · <a href="/ru/data-sources/">Источники</a></p></div></section><section class="section white" id="situacii"><div class="wrap faq-grid"><div><p class="eyebrow">Перед покупкой участка</p><h2>Ограничения: конкретные ситуации</h2><p class="lead">ПЗЗ, ЗОУИТ, газопроводы, вода и аэропорты: что проверить до задатка.</p></div><div><details><summary id="land-situation-1">Как узнать, входит ли участок в ЗОУИТ?</summary><article><p>Найдите участок по кадастровому номеру на публичной карте НСПД и включите слой «Зоны с особыми условиями использования территорий» (ЗОУИТ). Сравните границы зоны с местом, где собираетесь строить дом. Даже узкая полоса может пересечь всю площадку под фундамент.</p><p>Некоторые зоны по закону действуют ещё до внесения сведений в Единый государственный реестр недвижимости (ЕГРН). Поэтому одной выписки для проверки может быть недостаточно.</p><strong>Что проверить</strong><ul><li>Сверьте границы участка на карте с выпиской из ЕГРН об объекте недвижимости.</li><li>Попросите продавца показать градостроительный план земельного участка (ГПЗУ).</li><li>Найдите документ, который устанавливает ограничения, и проверьте, относятся ли они к жилым домам.</li><li>Если сведения расходятся, запросите уточнение в органе, установившем зону.</li></ul><aside><strong>Источники</strong><a href="https://nspd.gov.ru/" target="_blank" rel="noopener">Карта НСПД</a><a href="https://www.consultant.ru/document/cons_doc_LAW_304066/2f2f19d786e4d18472d3508871a9af6e482ad9ca/" target="_blank" rel="noopener">Закон № 342-ФЗ, ст. 26, ч. 8</a></aside><p class="help">В отчёте TerraLogicX вы увидите выявленные пересечения на карте и узнаете, какие ограничения стоит уточнить до покупки.</p><p><a href="/ru/guides/check-zouit/">Пошаговая проверка участка на ЗОУИТ →</a></p></article></details>
+<details><summary id="land-situation-2">Можно ли строить в охранной зоне газопровода?</summary><article><p>Возводить новый жилой дом в охранной зоне распределительного или магистрального газопровода запрещено. Если зона занимает только часть участка, проверьте, поместится ли дом за её пределами с учётом расстояния до трубы и отступов от границ участка.</p><p>В 2026 году Верховный суд отказал покупателю в требовании перенести газопровод. Сведений об охранной зоне в ЕГРН и ГПЗУ не было, но часть трубы была видна при осмотре. Газопровод построили законно ещё до возникновения прав покупателя на землю.</p><strong>Что проверить</strong><ul><li>Уточните у оператора тип газопровода и расположение трассы.</li><li>Осмотрите участок и соседние территории. Обратите внимание на трубы, опоры и указатели.</li><li>Нанесите на план границы охранной зоны и контур будущего дома.</li></ul><aside><strong>Источники</strong><a href="https://base.garant.ru/12121252/" target="_blank" rel="noopener">Постановление № 878, пп. 7 и 14</a><a href="https://base.garant.ru/71764524/" target="_blank" rel="noopener">Постановление № 1083, пп. 3 и 4</a><a href="https://vsrf.ru/lk/practice/stor_pdf/2575840" target="_blank" rel="noopener">Определение ВС РФ от 13.10.2026 № 25-КГ26-7-К4</a></aside><p class="help">Отчёт TerraLogicX покажет доступные сведения об охранных зонах и поможет понять, что нужно запросить у оператора газопровода.</p></article></details>
+<details><summary id="land-situation-3">На каком расстоянии от газопровода можно строить?</summary><article><p>Для подземного распределительного газопровода природного газа при давлении до 0,005 МПа включительно таблица В.1 СП 62.13330.2011 указывает минимум 2 м до фундамента. При давлении свыше 0,005 до 0,3 МПа включительно расстояние увеличивается до 4 м, а свыше 0,3 до 0,6 МПа включительно — до 7 м.</p><p>Расстояние измеряют по горизонтали между ближайшими поверхностями трубы и фундамента. Например, если охранная зона заканчивается в двух метрах от оси трубы, а до фундамента требуется четыре метра от поверхности трубы, дом сразу за границей зоны размещать нельзя.</p><strong>Что проверить</strong><ul><li>Уточните у оператора назначение, давление и диаметр газопровода.</li><li>Установите трассу трубы по актуальной инженерной съёмке.</li><li>Для магистрального газопровода запросите отдельный расчёт. Приведённые значения к нему не применяются.</li></ul><aside><strong>Источники</strong><a href="https://kmdrus.ru/uploads/sp/%D0%A1%D0%9F_62.13330.2011.pdf#page=39" target="_blank" rel="noopener">СП 62.13330.2011, таблица В.1, строка 9</a><a href="https://base.garant.ru/12121252/" target="_blank" rel="noopener">Постановление № 878, п. 7</a><a href="https://www.vsrf.ru/documents/all/30130/" target="_blank" rel="noopener">Обзор Президиума ВС РФ от 23.06.2021, пп. 2–3</a></aside><p class="help">Отчёт TerraLogicX поможет выявить риск, а точное положение фундамента определит проектировщик по техническим данным.</p></article></details>
+<details><summary id="land-situation-4">Можно ли строить дом на участке с водоохранной зоной?</summary><article><p>В водоохранной зоне жилой дом можно построить при соблюдении требований к защите водоёма от загрязнения и других ограничений участка. Если место под дом входит ещё и в установленную зону затопления или подтопления, с 4 августа 2026 года новое строительство жилого дома там запрещено.</p><p>У воды важно различать несколько границ. Например, береговая полоса водоёма общего пользования должна оставаться доступной для людей. Размещать на ней частный жилой дом нельзя.</p><strong>Что проверить</strong><ul><li>Уточните положение береговой линии и ширину береговой полосы.</li><li>Найдите границы водоохранной зоны и прибрежной защитной полосы.</li><li>Проверьте, попадает ли место под фундамент в зону затопления или подтопления.</li><li>Выясните, как организовать сбор и отведение бытовых и дождевых стоков.</li></ul><aside><strong>Источники</strong><a href="https://www.consultant.ru/document/cons_doc_LAW_60683/4c65ff0f232195d8dccc08535d2c3923d5b67f1c/" target="_blank" rel="noopener">Водный кодекс РФ, ст. 65, ч. 15–17</a><a href="https://www.consultant.ru/document/cons_doc_LAW_60683/a8d403a36309256c21781d6fb8209de9e0c128aa/" target="_blank" rel="noopener">Водный кодекс РФ, ст. 67.1, ч. 3</a><a href="https://vsrf.ru/press_center/news/35897/" target="_blank" rel="noopener">ВС РФ о береговой полосе, 22.05.2026</a></aside><p class="help">Отчёт TerraLogicX поможет определить, какие из выявленных ограничений затрагивают участок и требуют проверки до выбора проекта дома.</p><p><a href="/ru/guides/flooding-zones/">Подробнее о зонах затопления и подтопления →</a></p><p><a href="/ru/guides/water-protection-zone/">Водоохранные зоны и береговая полоса →</a></p></article></details>
+<details><summary id="land-situation-5">Можно ли строить жилой дом на приаэродромной территории?</summary><article><p>Ответ зависит от того, в какие подзоны попадает место строительства. В первой и второй подзонах частный жилой дом размещать нельзя. В третьей ограничена высота объектов, а в седьмой из-за авиационного шума могут действовать запреты на строительство жилья.</p><p>На одном участке могут одновременно действовать несколько ограничений. Если утверждены первые шесть подзон, до установления седьмой в предусмотренных законом случаях потребуется санитарно-эпидемиологическое заключение.</p><strong>Что проверить</strong><ul><li>Найдите решение об установлении территории конкретного аэродрома и приложения с картами.</li><li>Сверьте границы всех подзон с местом строительства.</li><li>Уточните допустимую высоту. Если указана абсолютная отметка, учтите высоту рельефа и верхней точки крыши.</li><li>Проверьте, какие требования к жилым домам действуют по вашему адресу.</li></ul><aside><strong>Источники</strong><a href="https://www.consultant.ru/document/cons_doc_LAW_13744/03a950aa974843b070ea5b67a2b9238c016b3d36/" target="_blank" rel="noopener">Воздушный кодекс РФ, ст. 47, пп. 3, 3.2 и 5.5</a><a href="https://www.consultant.ru/law/hotdocs/70362.html" target="_blank" rel="noopener">Разъяснения Росреестра от 02.07.2021</a><a href="https://www.consultant.ru/document/cons_doc_LAW_354889/3539e269674e61d1683f5f1fc75da7a91f9019e7/" target="_blank" rel="noopener">Пример решения Росавиации для Шереметьево</a></aside><p class="help">Отчёт TerraLogicX поможет выявить пересечения с приаэродромными подзонами по доступным данным и определить, какие параметры проекта нужно уточнить.</p></article></details>
+<details><summary id="land-situation-6">Можно ли на участке ИЖС построить два дома?</summary><article><p>Второй жилой дом можно рассматривать, если его допускают правила землепользования и застройки (ПЗЗ) для вашей территориальной зоны и оба дома соответствуют обязательным требованиям. Даже на большом участке местный регламент может разрешать только один жилой дом.</p><p>В Подмосковье такое условие встречается в примечаниях к таблице разрешённых видов использования земли. Например, в опубликованном регламенте зоны Ж-2 в Химках оно отмечено звёздочкой рядом с кодом ИЖС 2.1.</p><strong>Что проверить</strong><ul><li>Проверьте действующую редакцию ПЗЗ по адресу участка, включая сноски к таблицам.</li><li>Рассчитайте суммарную площадь застройки с учётом существующих построек.</li><li>Проверьте отступы от границ и применимые противопожарные требования.</li><li>Если допускается один дом, уточните возможность раздела участка и организации подъезда к каждой части.</li></ul><aside><strong>Источники</strong><a href="https://www.consultant.ru/document/cons_doc_LAW_51040/312302f37ac9299771d2bf4f9b4bb797fb476948/" target="_blank" rel="noopener">Градостроительный кодекс РФ, ст. 38</a><a href="https://www.consultant.ru/document/cons_doc_LAW_51040/fe0cad704c69e3b97bf615f0437ecf1996a57677/" target="_blank" rel="noopener">Градостроительный кодекс РФ, ст. 51.1</a><a href="https://easuz.mosreg.ru/Arip/api/Core/FileStorage/GetDownload?fileHash=4377199BCF279889DF0837D9BEF5513B&amp;fileName=%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82+%D0%96-2+%D0%9F%D0%97%D0%97+%D0%A5%D0%B8%D0%BC%D0%BA%D0%B8.pdf" target="_blank" rel="noopener">Пример регламента Ж-2 в Химках, PDF</a></aside><p class="help">Отчёт TerraLogicX поможет выявить ограничения застройки, которые стоит проверить до покупки земли для двух семей.</p></article></details>
+<details><summary id="land-situation-7">Что нужно проверить перед покупкой земельного участка?</summary><article><p>До внесения аванса выясните, вправе ли продавец распоряжаться землёй и сможете ли вы разместить на участке запланированный дом. Начните с актуальной выписки из ЕГРН, документов продавца и градостроительного плана земельного участка (ГПЗУ).</p><p>Продавец обязан сообщить об известных ему ограничениях использования земли и обременениях. Если в ЕГРН нет сведений о местоположении границ участка, регистрацию перехода права по договору купли-продажи приостановят.</p><strong>Что проверить</strong><ul><li>Сверьте данные продавца с документами о праве собственности, проверьте ипотеку, аресты и сервитуты.</li><li>Сравните границы в ЕГРН с фактическим положением забора.</li><li>Проверьте вид разрешённого использования, красные линии, отступы и специальные зоны.</li><li>Убедитесь, что у вас будет законный проезд к участку.</li><li>Запросите условия подключения коммуникаций и осмотрите участок на месте.</li></ul><aside><strong>Источники</strong><a href="https://www.consultant.ru/document/cons_doc_LAW_33773/a6731a600477e47bcc4b0eeff36d4fb6646a518b/" target="_blank" rel="noopener">Земельный кодекс РФ, ст. 37, п. 1</a><a href="https://www.consultant.ru/document/Cons_doc_LAW_182661/f10dc2166d2e834a0086658226e2f96fb5f1cb5f/" target="_blank" rel="noopener">Закон № 218-ФЗ, ст. 26, ч. 1, п. 21.1</a><a href="https://www.consultant.ru/document/cons_doc_LAW_464555/" target="_blank" rel="noopener">Пленум ВС РФ № 44 от 12.12.2023, пп. 21–22</a></aside><p class="help">Экспресс-отчёт TerraLogicX поможет оценить ограничения застройки и решить, стоит ли переходить к проверке продавца и истории прав.</p></article></details>
+<details><summary id="land-situation-8">Сколько стоит проверить участок перед покупкой?</summary><article><p>Первый экспресс-отчёт TerraLogicX стоит 500 ₽ — скидка действует один раз на аккаунт Telegram. Последующие отчёты стоят 3 000 ₽ за участок, без подписок и автосписаний. В отчёт входят карта выявленных ограничений и рекомендации по дальнейшей проверке. Предварительный балл по 100-балльной шкале выставляется только при достаточности данных; иначе отчёт объясняет, каких сведений не хватает, без присвоения балла. В стоимость отчёта за 3 000 ₽ включён один разбор готового отчёта с юристом до 15 минут (в первый отчёт за 500 ₽ разбор не входит); для записи напишите <a href="https://t.me/terra_logic_x">@terra_logic_x</a> в Telegram. Время и способ связи согласуются в переписке.</p><p>Публичной картой НСПД можно пользоваться бесплатно. Правообладатель также может бесплатно получить ГПЗУ. В Подмосковье срок предоставления этой услуги составляет 14 рабочих дней. Если вы ещё выбираете землю, попросите продавца предоставить готовый документ.</p><strong>Как подготовиться к проверке</strong><ul><li>Для первичной оценки подготовьте кадастровый номер участка.</li><li>Если уже выбрали проект, сопоставьте размеры дома с ограничениями на карте.</li><li>Перед сделкой отдельно проверьте продавца, историю прав и документы на землю. В экспресс-отчёт эта работа не входит.</li></ul><aside><strong>Источники</strong><a href="https://www.consultant.ru/document/cons_doc_LAW_51040/fb76ce1fdb5356574b298a9dcdafcfc8fc6c937b/" target="_blank" rel="noopener">Градостроительный кодекс РФ, ст. 57.3, ч. 3 и 6</a><a href="https://mosreg.ru/sobytiya/novosti/news-submoscow/zhiteli-podmoskovya-oformili-gpzu-pochti-16-tys-raz-s-nachala-goda" target="_blank" rel="noopener">Правительство Московской области о выдаче ГПЗУ, 18.03.2026</a></aside><p class="help">Экспресс-отчёт TerraLogicX поможет решить, стоит ли тратить время и деньги на дальнейшую проверку выбранного участка.</p></article></details>
+<p class="muted">Экспресс-отчёт основан на доступных данных, не заменяет инженерные изыскания и не гарантирует согласование строительства.</p></div></div></section>
+  <section class="section white" id="voprosy">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="eyebrow">Перед заказом</p>
+        <h2>Частые вопросы</h2>
+        <p class="lead">Честные ответы о границах экспресс-проверки, источниках данных, оплате и возврате.</p>
+      </div>
+      <div>
+        <details open>
+          <summary id="service-question-1">Если вы не скажете со 100% точностью, можно ли строить, за что я плачу?</summary>
+          <p><strong>Чтобы не купить участок, который не подходит для строительства дома.</strong> Отчёт помогает заранее выявить, что назначение участка не допускает жилой дом, на участке действуют существенные ограничения или строительство может потребовать длительных согласований. Если участок всё ещё интересен, отчёт подскажет, какие документы запросить у продавца. Возможность строительства конкретного дома проверяется отдельно по ГПЗУ и проекту.</p>
+        </details>
+        <details>
+          <summary id="service-question-2">У соседей уже стоят дома, а в объявлении указано ИЖС — зачем проверять?</summary>
+          <p>Соседние дома могли быть построены и зарегистрированы раньше или в иных границах охранных зон, а категория ИЖС сама по себе не отменяет ограничения газопроводов, приаэродромных подзон, санитарных поясов водоснабжения и местных ПЗЗ (отступов и процента застройки). Проверка до задатка снижает риск получить отказ при уведомлении о строительстве или регистрации дома.</p>
+        </details>
+        <details>
+          <summary id="service-question-3">Чем вы отличаетесь от бесплатного Геопортала Подмосковья и отчётов площадок объявлений?</summary>
+          <p><strong>Скоростью, приёмом ссылок и разбором с юристом.</strong> Площадки объявлений обычно проверяют базовый регистрационный статус объекта, но не анализируют местные ПЗЗ, отступы и пространственные ограничения. Для самостоятельной проверки на геопорталах необходимо идентифицировать участок и сопоставить доступные сведения. TerraLogicX находит участок даже по ссылке на объявление, сводит ПЗЗ и зоны в понятный документ и в тарифе за 3 000 ₽ включает 15-минутный разговор с юристом.</p>
+        </details>
+        <details>
+          <summary id="service-question-4">Почему вы не проверяете собственника, долги и историю сделок?</summary>
+          <p>Сведения о фамилии и личных данных собственника в публичных реестрах закрыты для третьих лиц, поэтому полноценную проверку продавца (паспорт, доверенности, долги, банкротство, судебные споры) корректно проводить перед самой сделкой с юристом по документам владельца. TerraLogicX закрывает первый этап: быстро и недорого отсеивает участки с проблемами по земле ещё до переговоров и расходов на полное сопровождение.</p>
+        </details>
+        <details>
+          <summary id="service-question-5">Можно ли бесплатно заказать ГПЗУ самостоятельно, и нет ли подписок после 500 ₽?</summary>
+          <p>Градостроительный план (ГПЗУ) действительно бесплатный, но по общему правилу его запрашивает правообладатель участка, а подготовка в Московской области занимает до 14 рабочих дней. Оплата в TerraLogicX строго разовая: <strong>500 ₽ за первый отчёт</strong> (1 раз на аккаунт Телеграм), последующие — <strong>3 000 ₽</strong>, без скрытых подписок и автосписаний.</p>
+        </details>
+        <details>
+          <summary id="service-question-6">Я могу сам спросить обычную нейросеть. В чём разница?</summary>
+          <p><strong>Общий список документов — не список для вашего участка.</strong> Без данных из кадастровых и градостроительных баз универсальный чат не увидит, какие зоны пересекают конкретный участок, и может выдумать параметры застройки. TerraLogicX берёт сбор доступных сведений и сопоставление границ на себя, а спорные выводы можно обсудить на разборе с юристом.</p>
+        </details>
+        <details>
+          <summary id="service-question-7">Зачем экспресс-проверка, если есть риелтор?</summary>
+          <p>Проверку с юристом или риелтором обычно оплачивают, когда участок уже выбран к сделке. Пока вы сравниваете варианты, удобнее быстро прогнать интересные объявления: отправьте ссылку, кадастровый номер или координаты в бот и за 10 минут решите, стоит ли ехать на просмотр и что спросить у продавца.</p>
+        </details>
+        <details>
+          <summary id="service-question-8">Я заплачу и получу «данных недостаточно»?</summary>
+          <p><strong>Без балла — не значит без результата.</strong> Если ключевой вопрос остаётся открытым (например, сведения о границах расходятся и нельзя надёжно определить пересечение с зоной), методика не выставляет балл наугад. В отчёте будет прямо показано, что удалось установить и каких документов не хватает — именно их нужно запросить у продавца.</p>
+        </details>
+        <details>
+          <summary id="service-question-9">Когда придёт отчёт и как проходит включённый разбор?</summary>
+          <p>Отчёт поступит в чат бота до 10 минут после подтверждения оплаты. Первый отчёт за 500 ₽ — без разбора с юристом. В стоимость отчёта за 3 000 ₽ включён один разбор результатов до 15 минут. Для записи напишите <a href="https://t.me/terra_logic_x">@terra_logic_x</a> в Telegram. Время и способ связи согласуются в переписке.</p>
+        </details>
+        <details>
+          <summary id="service-question-10">Кто готовит отчёт?</summary>
+          <p>TerraLogicX автоматически собирает и сопоставляет доступные данные, а оценку рассчитывает по методике TerraLogicX 6.6, разработанной юристом Алексеем Тихомировым. Это автоматизированная экспресс-проверка, а не индивидуальное заключение юриста.</p>
+        </details>
+        <details>
+          <summary id="service-question-11">Можно начать проверку без кадастрового номера?</summary>
+          <p>Да. Вставьте ссылку на объявление о продаже или координаты участка. В обоих случаях бот сначала бесплатно найдёт и покажет кадастровый номер. Вы подтвердите нужный участок, и только после этого бот предложит оплату. Если участок не удалось определить по ссылке или координатам, уточните кадастровый номер у продавца.</p>
+        </details>
+        <details>
+          <summary id="service-question-12">Что делать при ошибке оплаты или если нужен возврат?</summary>
+          <p>Оплата проходит через Robokassa — банковской картой РФ или по СБП. После оплаты выдаётся кассовый чек. Если отчёт не пришёл, возникла ошибка оплаты или нужен возврат, обратитесь в поддержку через команду <code>/support</code> в боте (укажите номер заказа, если он есть) или напишите на <a href="mailto:terralogicx@yandex.com">terralogicx@yandex.com</a>. Если оплата подтверждена, но отчёт не доставлен, поддержка повторно отправит его или оформит возврат по условиям <a href="offer.html#refund">публичной оферты</a>.</p>
+        </details>
+        <details>
+          <summary id="service-question-13">Я ещё выбираю. Нужно проверять каждое объявление?</summary>
+          <p>Нет. Проверяйте только те варианты, которые всерьёз рассматриваете к поездке или внесению задатка.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <p class="eyebrow">Следующий шаг</p>
+      <h2>Не вносите задаток за участок, который вам не подходит.</h2>
+      <p class="closing-lead">Вставьте кадастровый номер, координаты или ссылку на объявление. <strong>Первый отчёт со скидкой — 500 ₽</strong> (один раз на аккаунт Телеграм). Последующие — 3 000 ₽ за участок. Готовность до 10 минут, разбор с юристом до 15 минут включён только в отчёт за 3 000 ₽.</p>
+
+      <form class="widget" data-tlx-widget="closing" novalidate>
+        <label class="widget-label" for="closing-query">Кадастровый номер (МО), координаты или ссылка на объявление</label>
+        <input type="text" name="company_website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="widget-row">
+          <input
+            id="closing-query"
+            name="query"
+            type="text"
+            class="widget-input ym-disable-keys"
+            placeholder="50:04:0101601:896, координаты или ссылка"
+            autocomplete="off"
+            inputmode="text"
+          >
+          <button type="submit" class="btn btn-primary">Проверить в Телеграм-боте ↗</button>
+        </div>
+        <div class="widget-error" role="alert"></div>
+        <div class="widget-alt">
+          <button type="button" class="link-plain" data-open-bot="closing_no_num">Открыть бота без ввода номера</button>
+          <a class="btn btn-ghost" href="assets/primer-otcheta.pdf" target="_blank" rel="noopener" data-pdf-preview>Посмотреть пример PDF ↗</a>
+        </div>
+      </form><noscript><p><a href="https://t.me/terra_logic_x_bot">Открыть бота для заказа отчёта</a>. Скопируйте данные участка и отправьте их боту вручную.</p></noscript>
+
+      <p class="closing-note">Автоматизированная экспресс-проверка, не индивидуальное заключение юриста. <a href="offer.html">Публичная оферта</a> · <a href="privacy.html">Политика обработки ПДн</a> · <a href="consent.html">Согласие на обработку ПДн</a>.</p>
+    </div>
+  </section>
+</main>
+
+
+
+<footer>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a href="#top" aria-label="TerraLogicX — начало страницы">
+        <img src="assets/logo.svg" alt="TerraLogicX" width="125" height="43">
+      </a>
+      <p>Исполнитель: ООО «ИНТЕЛЛЕКТУАЛЬНЫЕ СИСТЕМЫ»</p>
+      <p>ИНН 5260484313 · ОГРН 1225200022563</p>
+      <p>603093, г. Нижний Новгород, ул. Родионова, д. 192, к. 1, помещ. 151, офис 903</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Поддержка</h4><p><a href="https://t.me/terra_logic_x" target="_blank" rel="noopener noreferrer">Задать вопрос: @terra_logic_x</a></p>
+      <p>Бот в Телеграм: <a href="https://t.me/terra_logic_x_bot" target="_blank" rel="noopener noreferrer">@terra_logic_x_bot</a> · <code>/support</code></p>
+      <p><a href="mailto:terralogicx@yandex.com">terralogicx@yandex.com</a></p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Документы</h4>
+      <div class="footer-links">
+        <a href="offer.html">Публичная оферта</a>
+        <a href="privacy.html">Политика обработки персональных данных</a>
+        <a href="consent.html">Согласие на обработку персональных данных</a>
+        <a href="offer.html#refund">Условия возврата</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Попап-помощник перехода в Телеграм-бот -->
+<div class="modal-backdrop" id="bot-modal" role="dialog" aria-modal="true" aria-labelledby="bot-modal-title">
+  <div class="modal-dialog">
+    <button type="button" class="modal-close" id="bot-modal-close" aria-label="Закрыть окно">×</button>
+    <h2 class="modal-title" id="bot-modal-title">Переход в Телеграм-бот TerraLogicX</h2>
+
+    <div class="modal-copied-box" id="modal-copied-box" hidden>
+      <div class="modal-copied-status" id="modal-copied-status">Скопировано в буфер обмена — просто вставьте в чат бота</div>
+      <div class="modal-query-val ym-hide-content" id="modal-query-val"></div>
+      <div style="margin-top:8px">
+        <button type="button" class="btn btn-dark-ghost btn-sm" id="modal-recopy-btn">Скопировать данные ещё раз</button>
+      </div>
+    </div>
+
+    <div class="modal-body-grid">
+      <div class="modal-actions">
+        <p style="font-size:15px;color:var(--muted);line-height:1.5">
+          В боте вы бесплатно увидите найденный кадастровый номер участка и только потом выберете оплату (первый отчёт — 500 ₽).
+        </p>
+        <a class="btn btn-primary" id="modal-tg-app" href="tg://resolve?domain=terra_logic_x_bot">Открыть в приложении Телеграм ↗</a>
+        <a class="btn btn-dark-ghost" id="modal-tg-web" href="https://t.me/terra_logic_x_bot" target="_blank" rel="noopener">Открыть через браузер ↗</a>
+        <button type="button" class="btn btn-dark-ghost" id="modal-copy-handle">Скопировать @terra_logic_x_bot</button>
+      </div>
+      <div class="modal-qr">
+        <img src="assets/qr-bot.svg" width="144" height="144" alt="QR-код для запуска Телеграм-бота @terra_logic_x_bot">
+        <span>Откройте камеру телефона и наведите на QR-код, если смотрите сайт с компьютера</span>
+      </div>
+    </div>
+
+    <p class="modal-fallback-note">
+      Если переход из браузера в Телеграм открывается долго — скопируйте имя бота <strong>@terra_logic_x_bot</strong> кнопкой выше и вставьте его в поиск внутри приложения Телеграм.
+    </p>
+  </div>
+</div>
+
+<!-- Cookie-баннер (152-ФЗ) -->
+
+<script>
+(function(){
+  'use strict';
+
+  // === КОНФИГУРАЦИЯ ===
+  // Подставьте числовой ID вашего счётчика Яндекс.Метрики (например, 12345678) перед публикацией.
+  var YM_COUNTER_ID = 114999452;
+  // Опциональный URL серверного обработчика (например, '/optional-lead-logger.php') для сквозной сверки без правки бота.
+  var LOG_ENDPOINT = '';
+
+  var BOT_PARTS = ['terra', 'logic', 'x', 'bot'];
+  var BOT_USERNAME = BOT_PARTS.join('_');
+  var PAGE_START_TS = Date.now();
+  var humanInteracted = false;
+  var humanGoalSent = false;
+  var pointerMoves = 0;
+  var ymInited = false;
+  var lastSubmittedValue = '';
+
+  function getConsent(){
+    try{ return localStorage.getItem('tlx_cookie_consent'); }catch(e){ return null; }
+  }
+  function setConsent(val){
+    try{ localStorage.setItem('tlx_cookie_consent', val); }catch(e){}
+  }
+
+  function initMetrika(){
+    if(!YM_COUNTER_ID || ymInited || getConsent() !== 'accepted'){ return; }
+    ymInited = true;
+    (function(m,e,t,r,i,k,a){
+      m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments);};
+      m[i].l=1*new Date();
+      for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+      k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;
+      if(a&&a.parentNode){a.parentNode.insertBefore(k,a);}
+    })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114999452','ym');
+    window.ym(YM_COUNTER_ID,'init',{
+      clickmap:true,
+      trackLinks:true,
+      accurateTrackBounce:true,
+      webvisor:false
+    });
+  }
+
+  function sendGoal(name, params){
+    if(getConsent() !== 'accepted'){ return; }
+    if(YM_COUNTER_ID && typeof window.ym === 'function'){
+      if(params){ window.ym(YM_COUNTER_ID,'reachGoal',name,params); }
+      else { window.ym(YM_COUNTER_ID,'reachGoal',name); }
+    } else if(window.console && console.debug){
+      console.debug('[TLX Goal]', name, params || {});
+    }
+  }
+
+  function setVisitParams(params){
+    if(getConsent() !== 'accepted'){ return; }
+    if(YM_COUNTER_ID && typeof window.ym === 'function'){
+      window.ym(YM_COUNTER_ID,'params',params);
+    }
+  }
+
+  // === COOKIE БАННЕР (152-ФЗ) ===
+  var cookieBanner = document.getElementById('cookie-banner');
+  var consentState = getConsent();
+  if(!consentState && cookieBanner){
+    cookieBanner.classList.add('is-visible');
+  }
+  if(consentState === 'accepted'){
+    initMetrika();
+  }
+  var btnAccept = document.getElementById('cookie-accept');
+  var btnDecline = document.getElementById('cookie-decline');
+  if(btnAccept){
+    btnAccept.addEventListener('click', function(){
+      setConsent('accepted');
+      if(cookieBanner){ cookieBanner.classList.remove('is-visible'); }
+      initMetrika();
+    });
+  }
+  if(btnDecline){
+    btnDecline.addEventListener('click', function(){
+      setConsent('declined');
+      if(ymInited && typeof window.ym === 'function'){ window.ym(YM_COUNTER_ID, 'destruct'); }
+      if(ymInited){ location.reload(); }
+      if(cookieBanner){ cookieBanner.classList.remove('is-visible'); }
+    });
+  }
+
+  var consentSettings = document.createElement('button');
+  consentSettings.type = 'button'; consentSettings.textContent = 'Настройки cookie';
+  consentSettings.className = 'analytics-settings';
+  consentSettings.addEventListener('click', function(){ if(cookieBanner){ cookieBanner.classList.add('is-visible'); cookieBanner.scrollIntoView({block:'center'}); btnAccept?.focus({preventScroll:true}); } });
+  document.querySelector('footer').appendChild(consentSettings);
+
+  // === ДИНАМИЧЕСКАЯ UTM / OFFER ПОДМЕНА H1 ===
+  (function applyDynamicOffer(){
+    var qs = new URLSearchParams(window.location.search);
+    var signal = [
+      qs.get('offer') || '',
+      qs.get('utm_content') || '',
+      qs.get('utm_term') || ''
+    ].join(' ').toLowerCase();
+
+    if(!signal.trim()){ return; }
+    var h1 = document.getElementById('hero-title');
+    var sub = document.getElementById('hero-subtitle');
+    if(!h1){ return; }
+
+    var variants = [
+      {
+        re: /(^|\b)(gas|gaz)|газ|газопровод|труб/,
+        h1: 'Проверьте участок в Подмосковье на охранную зону газопровода за 10 минут',
+        sub: 'Узнайте до задатка, не проходит ли по участку охранная зона сети или зоны минимальных расстояний. Вставьте ссылку на объявление, кадастровый номер или координаты.'
+      },
+      {
+        re: /(^|\b)pat(\b|$)|приаэродром|аэропорт|шереметьев|домодедов|внуков|чкаловск|жуковск/,
+        h1: 'Проверьте участок в МО на приаэродромную зону до задатка — за 10 минут',
+        sub: 'Определим попадание в приаэродромные подзоны и местные ПЗЗ. Покажем выявленные ограничения и какие документы запросить у продавца. Разбор с юристом включён только в отчёт за 3 000 ₽.'
+      },
+      {
+        re: /(^|\b)zso(\b|$)|водоохран|пояс|зсо|затоплен|подтоплен/,
+        h1: 'Проверьте участок в МО на водоохранную зону и ЗСО до покупки — за 10 минут',
+        sub: 'Сверим границы участка с доступными слоями водоохранных зон, санитарных поясов и местных ПЗЗ. Первый отчёт — 500 ₽, разбор с юристом до 15 минут включён только в отчёт за 3 000 ₽.'
+      },
+      {
+        re: /(^|\b)pzz(\b|$)|пзз|отступ|гпзу|ври|застрой/,
+        h1: 'Проверьте ПЗЗ, отступы и параметры застройки в МО за 10 минут',
+        sub: 'Покажем территориальную зону, допустимое использование и отступы по доступным ПЗЗ без ожидания ГПЗУ. Отправьте кадастровый номер или ссылку на объявление.'
+      },
+      {
+        re: /shortlist|выбор|сравн|вариант/,
+        h1: 'Отсейте проблемные участки в МО до выезда и дорогого юриста — за 10 минут',
+        sub: 'Быстрый фильтр по ПЗЗ и охранным зонам с наглядной картой, баллом и списком документов для продавца. Первый отчёт — 500 ₽, последующие — 3 000 ₽.'
+      },
+      {
+        re: /retarget|возврат|remarket/,
+        h1: 'Вернулись проверить участок в МО? Отчёт по ПЗЗ и охранным зонам за 500 ₽',
+        sub: 'Бот бесплатно определит кадастровый номер по ссылке на объявление или координатам до оплаты. Готовность PDF — до 10 минут, звонок с юристом включён только в отчёт за 3 000 ₽.'
+      }
+    ];
+
+    for(var i=0;i<variants.length;i++){
+      if(variants[i].re.test(signal)){
+        h1.textContent = variants[i].h1;
+        if(sub){ sub.textContent = variants[i].sub; }
+        break;
+      }
+    }
+  })();
+
+  // === СЛУЖЕБНАЯ ЦЕЛЬ ЖИВОГО ПОВЕДЕНИЯ (tlx_human) ===
+  function markHuman(){
+    if(navigator.webdriver){ return; }
+    humanInteracted = true;
+    if(!humanGoalSent){
+      humanGoalSent = true;
+      sendGoal('tlx_human');
+    }
+  }
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 100){ markHuman(); }
+  }, {passive:true});
+  window.addEventListener('touchstart', markHuman, {passive:true, once:true});
+  window.addEventListener('keydown', markHuman, {passive:true, once:true});
+  window.addEventListener('pointermove', function(){
+    pointerMoves++;
+    if(pointerMoves >= 3){ markHuman(); }
+  }, {passive:true});
+
+  // === ПРОСМОТР PDF ПРИМЕРА ===
+  document.querySelectorAll('[data-pdf-preview]').forEach(function(el){
+    el.addEventListener('click', function(){
+      sendGoal('pdf_preview_open');
+    });
+  });
+
+  // === ВАЛИДАЦИЯ, КОПИРОВАНИЕ И ЛОГГЕР ===
+  function normalizeQuery(raw){
+    var s = (raw || '').trim();
+    if(!s){ return ''; }
+    if(/^\d{2}\s*:\s*\d{2}\s*:\s*\d{6,7}\s*:\s*\d{1,6}$/.test(s)){
+      return s.replace(/\s*:\s*/g, ':');
+    }
+    return s;
+  }
+
+  function isValidParcelInput(val){
+    if(!val){ return false; }
+    var cadastralRe = /^\d{2}:\d{2}:\d{6,7}:\d{1,6}$/;
+    if(cadastralRe.test(val)){ return true; }
+    var coords = val.match(/^(-?\d{1,2}(?:\.\d+)?)\s*[,; ]\s*(-?\d{1,3}(?:\.\d+)?)$/);
+    if(coords){ return Math.abs(Number(coords[1])) <= 90 && Math.abs(Number(coords[2])) <= 180; }
+    try{ var url = new URL(/^https?:\/\//i.test(val) ? val : 'https://' + val); return ['http:', 'https:'].indexOf(url.protocol) >= 0 && url.hostname.indexOf('.') > 0 && !url.username && !url.password && !/\s/.test(val); }catch(e){ return false; }
+  }
+
+  // === DEEP LINK С ДАННЫМИ УЧАСТКА ===
+  // start-параметр Telegram ограничен [A-Za-z0-9_-]: КН — с дефисами,
+  // точка в координатах — как «p», ссылка — через короткий код u_<code>.
+  function buildStartParam(val){
+    if(/^\d{2}:\d{2}:\d{6,7}:\d{1,6}$/.test(val)){
+      return 'kn_' + val.replace(/:/g, '-');
+    }
+    var coords = val.match(/^(-?\d{1,2}(?:\.\d+)?)\s*[,; ]\s*(-?\d{1,3}(?:\.\d+)?)$/);
+    if(coords){
+      return 'geo_' + coords[1].replace('.', 'p') + '_' + coords[2].replace('.', 'p');
+    }
+    return null; // ссылка — через shorten.php
+  }
+
+  async function shortenListing(url){
+    try{
+      var resp = await fetch('/api/shorten.php', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({url: url})
+      });
+      if(!resp.ok){ return null; }
+      var data = await resp.json();
+      return data && data.code ? 'u_' + data.code : null;
+    }catch(e){ return null; }
+  }
+
+  function setBotLinks(startParam){
+    var suffix = startParam ? '?start=' + encodeURIComponent(startParam) : '';
+    if(modalTgApp){ modalTgApp.href = 'tg://resolve?domain=' + BOT_USERNAME + suffix; }
+    if(modalTgWeb){ modalTgWeb.href = 'https://t.me/' + BOT_USERNAME + suffix; }
+  }
+
+  async function copyToClipboard(text){
+    if(navigator.clipboard && window.isSecureContext){
+      try{ await navigator.clipboard.writeText(text); return true; }catch(e){}
+    }
+    return copySyncWithFallback(text);
+  }
+
+  function copySyncWithFallback(text){
+    if(!text){ return false; }
+    var ok = false;
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      if(typeof ta.setSelectionRange === 'function'){
+        ta.setSelectionRange(0, ta.value.length);
+      }
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    }catch(e){ ok = false; }
+
+    return ok;
+  }
+
+  function getYmClientId(){
+    try{
+      var m = document.cookie.match(/(?:^|;\s*)_ym_uid=([^;]+)/);
+      return m ? decodeURIComponent(m[1]) : '';
+    }catch(e){ return ''; }
+  }
+
+  function detectParcelType(val){
+    if(/^\d{2}:\d{2}:\d{6,7}:\d{1,6}$/.test(val)){ return 'cadastral'; }
+    if(/^-?\d{1,2}[.,]\d{3,8}\s*[,;\s]\s*-?\d{1,3}[.,]\d{3,8}$/.test(val)){ return 'coords'; }
+    return 'url';
+  }
+
+  function sendOptionalLog(queryValue){
+    if(getConsent() !== 'accepted' || !LOG_ENDPOINT || !navigator.sendBeacon){ return; }
+    try{
+      var qs = new URLSearchParams(window.location.search);
+      var pType = detectParcelType(queryValue);
+      var payload = JSON.stringify({
+        consent: true,
+        input_type: pType,
+        input_value: queryValue,
+        cadastral: pType === 'cadastral' ? queryValue : '',
+        ym_client_id: getYmClientId(),
+        yclid: qs.get('yclid') || '',
+        offer: qs.get('offer') || 'base',
+        utm_source: qs.get('utm_source') || '',
+        utm_medium: qs.get('utm_medium') || '',
+        utm_campaign: qs.get('utm_campaign') || '',
+        utm_content: qs.get('utm_content') || '',
+        utm_term: qs.get('utm_term') || ''
+      });
+      var blob = new Blob([payload], {type:'application/json'});
+      navigator.sendBeacon(LOG_ENDPOINT, blob);
+    }catch(e){}
+  }
+
+  // === МОДАЛЬНОЕ ОКНО ===
+  var modal = document.getElementById('bot-modal');
+  var modalClose = document.getElementById('bot-modal-close');
+  var modalCopiedBox = document.getElementById('modal-copied-box');
+  var modalCopiedStatus = document.getElementById('modal-copied-status');
+  var modalQueryVal = document.getElementById('modal-query-val');
+  var modalRecopyBtn = document.getElementById('modal-recopy-btn');
+  var modalTgApp = document.getElementById('modal-tg-app');
+  var modalTgWeb = document.getElementById('modal-tg-web');
+  var modalCopyHandle = document.getElementById('modal-copy-handle');
+  var lastTriggerEl = null;
+
+  setBotLinks(null);
+  [modalTgApp, modalTgWeb].forEach(function(link){
+    if(link){ link.addEventListener('click', function(){ sendGoal('telegram_click', {has_parcel: !!lastSubmittedValue}); }); }
+  });
+
+  function openBotModal(queryValue, copiedOk, triggerEl, startParam){
+    lastTriggerEl = triggerEl || document.activeElement;
+    lastSubmittedValue = queryValue || '';
+    setBotLinks(startParam || null);
+    if(queryValue && modalCopiedBox && modalQueryVal){
+      modalCopiedBox.hidden = false;
+      modalQueryVal.textContent = queryValue;
+      if(modalCopiedStatus){
+        modalCopiedStatus.textContent = copiedOk
+          ? 'Скопировано в буфер обмена — просто вставьте в чат бота'
+          : 'Нажмите кнопку ниже, чтобы скопировать данные для бота';
+      }
+    } else if(modalCopiedBox){
+      modalCopiedBox.hidden = true;
+    }
+    if(modal){
+      modal.classList.add('is-open');
+      if(modalClose){ modalClose.focus(); }
+    }
+  }
+
+  function closeBotModal(){
+    if(modal){ modal.classList.remove('is-open'); }
+    if(lastTriggerEl && typeof lastTriggerEl.focus === 'function'){
+      lastTriggerEl.focus();
+    }
+  }
+
+  if(modalClose){ modalClose.addEventListener('click', closeBotModal); }
+  if(modal){
+    modal.addEventListener('click', function(e){
+      if(e.target === modal){ closeBotModal(); }
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal && modal.classList.contains('is-open')){
+      closeBotModal();
+    }
+  });
+  if(modalRecopyBtn){
+    modalRecopyBtn.addEventListener('click', async function(){
+      var ok = await copyToClipboard(lastSubmittedValue);
+      if(modalCopiedStatus){
+        modalCopiedStatus.textContent = ok ? 'Скопировано! Вставьте значение в чат бота' : 'Выделите и скопируйте строку вручную';
+      }
+    });
+  }
+  if(modalCopyHandle){
+    modalCopyHandle.addEventListener('click', async function(){
+      var handle = '@' + BOT_USERNAME;
+      var ok = await copyToClipboard(handle);
+      modalCopyHandle.textContent = ok ? 'Скопировано: ' + handle : handle;
+      setTimeout(function(){
+        modalCopyHandle.textContent = 'Скопировать @' + BOT_USERNAME;
+      }, 2500);
+    });
+  }
+
+  // === ОБРАБОТКА ФОРМ ВИДЖЕТА ===
+  document.querySelectorAll('[data-tlx-widget]').forEach(function(form){
+    var input = form.querySelector('input[name="query"]');
+    var hp = form.querySelector('input[name="company_website"]');
+    var errBox = form.querySelector('.widget-error');
+    var place = form.getAttribute('data-tlx-widget') || 'hero';
+
+    function clearError(){
+      if(input){ input.classList.remove('is-invalid'); }
+      if(errBox){
+        errBox.textContent = '';
+        errBox.classList.remove('is-visible');
+      }
+    }
+
+    if(input){
+      input.addEventListener('input', function(){
+        clearError();
+        if(!navigator.webdriver){ humanInteracted = true; }
+      });
+    }
+
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      clearError();
+
+      var val = normalizeQuery(input ? input.value : '');
+      if(!isValidParcelInput(val)){
+        if(input){
+          input.classList.add('is-invalid');
+          input.focus();
+        }
+        if(errBox){
+          errBox.textContent = 'Укажите кадастровый номер (например, 50:04:0101601:896), координаты (56.345, 37.512) или полную ссылку на объявление.';
+          errBox.classList.add('is-visible');
+        }
+        return;
+      }
+
+      var hpFilled = hp && hp.value.trim() !== '';
+      var elapsed = Date.now() - PAGE_START_TS;
+      var isAutomated = hpFilled || navigator.webdriver === true || !e.isTrusted || (!humanInteracted && elapsed < 3000);
+
+      var copiedOk = await copyToClipboard(val);
+
+      // deep link с данными: КН/координаты — напрямую, ссылка — через код
+      var startParam = buildStartParam(val);
+      if(startParam === null && /^https?:\/\//i.test(val)){
+        startParam = await shortenListing(val);
+      }
+
+      if(isAutomated){
+        setVisitParams({bot_detected: 1});
+        sendGoal('bot_trap', {place: place});
+      } else {
+        try{
+          if(getConsent() === 'accepted' && !sessionStorage.getItem('tlx_input_goal_v2')){
+            sendGoal('parcel_input_valid', {place: place});
+            sessionStorage.setItem('tlx_input_goal_v2', '1');
+          }
+        }catch(err){
+          sendGoal('parcel_input_valid', {place: place});
+        }
+        sendOptionalLog(val);
+      }
+
+      openBotModal(val, copiedOk, form.querySelector('button[type="submit"]'), startParam);
+    });
+  });
+
+  // === ВТОРИЧНЫЙ ПЕРЕХОД БЕЗ НОМЕРА И ПОДДЕРЖКА ===
+  document.querySelectorAll('[data-open-bot]').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      var src = btn.getAttribute('data-open-bot') || 'no_num';
+      var isAutomated = navigator.webdriver === true || !e.isTrusted;
+      if(isAutomated){
+        setVisitParams({bot_detected: 1});
+        sendGoal('bot_trap', {place: src});
+      } else if(src !== 'footer_support'){
+        sendGoal('tg_click_no_num', {place: src});
+      }
+      openBotModal('', false, btn);
+    });
+  });
+})();
+</script>
+
+<script>(function(){function reveal(){var id;try{id=decodeURIComponent(location.hash.slice(1));}catch(e){return;}var target=document.getElementById(id);if(!target)return;var panel=target.closest('details');if(panel){panel.open=true;requestAnimationFrame(function(){target.scrollIntoView({block:'start'});});}}window.addEventListener('hashchange',reveal);reveal();})();</script></body>
+</html>

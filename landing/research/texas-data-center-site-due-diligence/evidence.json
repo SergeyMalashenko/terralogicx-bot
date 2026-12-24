@@ -1,0 +1,7 @@
+{
+  "method": "Shapely vector intersections in EPSG:32614; six current city owner parcels, not reconciled transaction boundary",
+  "limitations": "FEMA-derived Esri Reduced Set, not current FEMA NFHL; screening only",
+  "measured_acres": 246.07,
+  "sfha_percent": 34.19,
+  "floodway_percent_included_in_sfha": 15.37
+}
