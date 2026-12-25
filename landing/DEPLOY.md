@@ -1,42 +1,40 @@
-# Деплой лендинга (Namecheap shared hosting)
+# Деплой лендинга (GitHub Pages)
 
-Директория `landing/` в моно-репозитории `terralogicx-bot` — статический
-сайт terralogicx.com + PHP-эндпоинты shortener'а. Физически деплоится на
-Namecheap (cPanel), независимо от бота (бот — Jetson/Docker).
+Директория `landing/` в моно-репозитории `terralogicx-bot` — синхронная
+копия репозитория сайта `alextih76/terralogicx` (git subtree). Сайт —
+статика на **GitHub Pages** (терраlogicx.com, CNAME → alextih76.github.io);
+PHP там не исполняется.
 
-## Что выкладывать на хостинг
-
-Всё содержимое `landing/` в document root сайта (`public_html`), включая:
-
-- `index.html`, `ru/`, `about/`, `news/`, `research/`, `tools/` — сайт;
-- `api/shorten.php`, `api/resolve.php` — эндпоинты deep-link;
-- `api/data/.htaccess` — закрывает хранилище кодов из веба.
-
-## Требования
-
-- PHP 8.x (стандартно на Namecheap cPanel, mod_php через Apache).
-- HTTPS включён (AutoSSL в cPanel).
-- Директория `api/data/` — записываемая веб-сервером (0750/0775;
-  файл `links.json` создаётся автоматически).
-
-## Проверка после выкладки
+Источник истины — репозиторий сайта. Синхронизация:
 
 ```bash
-curl -s -X POST https://terralogicx.com/api/shorten.php \
-  -H 'Content-Type: application/json' \
-  -d '{"url": "https://www.avito.ru/domodedovo/zemelnye_uchastki/x_1"}'
-# → {"code":"...","start":"u_...","bot":"https://t.me/terra_logic_x_bot?start=u_..."}
-
-curl -s 'https://terralogicx.com/api/resolve.php?code=<код>'
-# → {"url":"https://www.avito.ru/..."}
+git subtree pull --prefix=landing \
+  https://github.com/alextih76/terralogicx.git main
 ```
 
-## Поток данных
+## Deep-link в Telegram-бота (этап 1, работает)
 
-Форма `ru/land-report/` → JS `buildStartParam`:
-- КН/координаты → `https://t.me/terra_logic_x_bot?start=kn_/geo_`;
-- ссылка на объявление → `POST /api/shorten.php` → `?start=u_<код>`.
+`ru/assets-2v/landing.js` → `landingStartPayload`:
 
-Бот при `/start u_<код>` вызывает `GET /api/resolve.php?code=...`
-(настройка `LANDING_RESOLVE_URL` в боте, по умолчанию
-`https://terralogicx.com/api/resolve.php`).
+- КН `50:04:0101601:896` → `https://t.me/terra_logic_x_bot?start=kn_50-04-0101601-896`
+- Координаты `55.488626, 38.009447` → `?start=geo_55p488626_38p009447`
+  (точка → `p`, лимит payload Telegram — 64 символа)
+
+Бот принимает payload и сразу идёт в сценарий проверки участка
+(`src/terralogic_bot/landing.py` — парсер; `handlers.py` — поток).
+Для ссылок на объявления — ручной сценарий (копирование в чат боту).
+
+## Shortener ссылок объявлений (этап 2, ждёт домен)
+
+Серверная часть живёт в боте (`src/terralogic_bot/linkshort.py`),
+эндпоинты на webhook-порту:
+
+- `POST /api/shorten` `{"url": "https://www.avito.ru/..."}`
+  → `{"code": "ab12cd", "start": "u_ab12cd",
+       "bot": "https://t.me/terra_logic_x_bot?start=u_ab12cd"}`
+- `GET /api/resolve?code=ab12cd` → `{"url": "https://www.avito.ru/..."}`
+
+Ограничения: allowlist доменов (avito.ru, cian.ru, domclick.ru,
+realty.yandex.ru, ya.ru), rate limit 30/час на IP, TTL кода 7 дней,
+CORS — только terralogicx.com. Включается для лендинга после выбора
+стабильного публичного домена API (текущий quick tunnel эфемерен).
