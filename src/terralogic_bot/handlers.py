@@ -12,8 +12,11 @@ import logging
 import uuid
 from collections.abc import Awaitable, Callable, Mapping
 from pathlib import Path
-from time import monotonic
-from typing import Any, Protocol
+from time import monotonic, time
+from typing import TYPE_CHECKING, Any, Protocol
+
+if TYPE_CHECKING:
+    from .linkshort import ShortLinkStore
 
 from aiogram import F, Router
 from aiogram.exceptions import TelegramAPIError
@@ -894,12 +897,15 @@ def build_router(
     quota: QuotaStore | None = None,
     payment_checker: Callable[[int], Awaitable[str]] | None = None,
     report_service: ReportService | None = None,
+    link_store: ShortLinkStore | None = None,
 ) -> Router:
     """Router с замкнутыми зависимостями: client, лимиты, запуск отчётов.
 
     payment_checker(inv_id) -> 'paid' | 'pending' | 'cancelled' — точка
     инъекции для тестов; по умолчанию реальный опрос Robokassa OpStateExt.
     report_service общий с webhook'ом оплаты: дедупликация задач сквозная.
+    link_store — локальный shortener лендинга: u_<код> резолвится напрямую
+    из БД; без него — HTTP-вызов settings.landing_resolve_url.
     """
     if quota is None:
         quota = QuotaStore(":memory:")
@@ -939,12 +945,15 @@ def build_router(
             quota.record_promo_start(user_id, "landing")
             LOGGER.info("landing start: user=%s kind=%s", user_id, kind)
             if kind == "code":
-                if not settings.landing_resolve_url:
-                    await message.answer(LANDING_CODE_FAILED_TEXT)
-                    return
-                url = await resolve_landing_code(
-                    settings.landing_resolve_url, value
-                )
+                url: str | None = None
+                if link_store is not None:
+                    row = link_store.lookup(value)
+                    if row is not None and float(row["expires_at"]) > time():
+                        url = str(row["url"])
+                elif settings.landing_resolve_url:
+                    url = await resolve_landing_code(
+                        settings.landing_resolve_url, value
+                    )
                 if url is None:
                     await message.answer(LANDING_CODE_FAILED_TEXT)
                     return

@@ -38,8 +38,18 @@ class Settings:
     # в группе поддержки); пусто — promo-кнопки отвечают ошибкой
     promo_callback_url: str | None = None
     # resolve-эндпоинт shortener'а лендинга (u_<код> → ссылка); пусто —
-    # короткие ссылки не разворачиваются
+    # короткие ссылки не разворачиваются. Не нужен, когда shortener
+    # развёрнут локально (landing_shorten_enabled) — бот резолвит коды
+    # напрямую из общего store
     landing_resolve_url: str | None = "https://terralogicx.com/api/resolve.php"
+    # shortener лендинга на сервере бота (POST /api/shorten, GET
+    # /api/resolve на webhook-порту): ссылки объявлений u_<код> → URL
+    landing_shorten_enabled: bool = True
+    links_db_path: str = "data/links.sqlite3"
+    landing_cors_origin: str = "https://terralogicx.com"
+    landing_link_ttl_s: float = 7 * 24 * 3600
+    landing_shorten_rate_per_hour: int = 30
+    telegram_bot_username: str = "terra_logic_x_bot"
 
     @property
     def payments_enabled(self) -> bool:
@@ -135,4 +145,21 @@ class Settings:
                 or "https://terralogicx.com/api/resolve.php"
             ).strip()
             or None,
+            landing_shorten_enabled=(
+                source.get("LANDING_SHORTEN_ENABLED", "1") or "1"
+            ).strip()
+            not in {"0", "false", "no"},
+            links_db_path=source.get("LANDING_LINKS_DB_PATH", "data/links.sqlite3"),
+            landing_cors_origin=(
+                source.get("LANDING_CORS_ORIGIN") or "https://terralogicx.com"
+            ).strip(),
+            landing_link_ttl_s=float(
+                source.get("LANDING_LINK_TTL_S", str(7 * 24 * 3600))
+            ),
+            landing_shorten_rate_per_hour=int(
+                source.get("LANDING_SHORTEN_RATE_PER_HOUR", "30")
+            ),
+            telegram_bot_username=(
+                source.get("TELEGRAM_BOT_USERNAME") or "terra_logic_x_bot"
+            ).strip(),
         )

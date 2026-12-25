@@ -30,6 +30,13 @@ async def _run(settings: Settings) -> None:
     )
     support_store = SupportStore(settings.support_db_path)
     quota_store = QuotaStore(settings.quota_db_path)
+    # shortener лендинга: общий store для webhook-эндпоинтов (/api/shorten,
+    # /api/resolve) и локального резолва u_<код> в хендлерах /start
+    link_store = None
+    if settings.landing_shorten_enabled:
+        from .linkshort import ShortLinkStore
+
+        link_store = ShortLinkStore(settings.links_db_path)
     # действующая редакция оферты — в БД: условия заказов восстанавливаются
     offer_text = load_offer_text(settings)
     if offer_text is not None:
@@ -48,7 +55,13 @@ async def _run(settings: Settings) -> None:
         build_support_router(settings, support_store, quota_store)
     )
     dispatcher.include_router(
-        build_router(client, settings, quota_store, report_service=report_service)
+        build_router(
+            client,
+            settings,
+            quota_store,
+            report_service=report_service,
+            link_store=link_store,
+        )
     )
     bot = Bot(settings.telegram_bot_token, session=session)
     sweeper = asyncio.create_task(
@@ -87,15 +100,27 @@ async def _run(settings: Settings) -> None:
                 reply_markup=promo_draft_keyboard(int(payload["id"])),  # type: ignore[arg-type]
             )
 
+        webhook_app = build_webhook_app(
+            quota=quota_store,
+            password2=settings.robokassa_password2 or "",
+            notify=notify_paid,
+            alert=send_system_alert,
+            alert_token=settings.system_alert_token,
+            draft=send_promo_draft,
+        )
+        if link_store is not None:
+            from .linkshort import add_shortener_routes
+
+            add_shortener_routes(
+                webhook_app,
+                store=link_store,
+                bot_username=settings.telegram_bot_username,
+                cors_origin=settings.landing_cors_origin,
+                ttl_s=settings.landing_link_ttl_s,
+                rate_per_hour=settings.landing_shorten_rate_per_hour,
+            )
         webhook_runner = await start_webhook(
-            build_webhook_app(
-                quota=quota_store,
-                password2=settings.robokassa_password2 or "",
-                notify=notify_paid,
-                alert=send_system_alert,
-                alert_token=settings.system_alert_token,
-                draft=send_promo_draft,
-            ),
+            webhook_app,
             host=settings.robokassa_webhook_host,
             port=settings.robokassa_webhook_port,
         )
@@ -107,6 +132,8 @@ async def _run(settings: Settings) -> None:
         sweeper.cancel()
         support_store.close()
         quota_store.close()
+        if link_store is not None:
+            link_store.close()
 
 
 def main() -> None:

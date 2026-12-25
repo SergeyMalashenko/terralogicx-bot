@@ -1518,3 +1518,43 @@ def test_parse_landing_payload():
     assert parse_landing_payload("promo_mos_obl") is None
     assert parse_landing_payload(None) is None
     assert parse_landing_payload("random_text") is None
+
+
+async def test_start_with_landing_code_resolves_via_local_store(tmp_path):
+    """?start=u_<код> — локальный shortener: резолв из БД без HTTP."""
+    from types import SimpleNamespace
+
+    from terralogic_bot.linkshort import ShortLinkStore
+
+    store = ShortLinkStore(tmp_path / "links.sqlite3")
+    code = store.get_or_create(LISTING_URL)
+    client = FakeClient()
+    router = build_router(client, _settings(tmp_path), link_store=store)
+    message = FakeMessage("/start")
+    command = SimpleNamespace(args=f"u_{code}")
+    try:
+        await _handler(router, "start")(message, command)
+        assert message.answers[0] == LISTING_ACCEPTED_TEXT
+        assert START_TEXT not in message.answers
+    finally:
+        store.close()
+
+
+async def test_start_with_expired_local_code_fails(tmp_path):
+    """Просроченный код в локальном store — ошибка, пайплайн не стартует."""
+    from types import SimpleNamespace
+
+    from terralogic_bot.linkshort import ShortLinkStore
+
+    store = ShortLinkStore(tmp_path / "links.sqlite3")
+    code = store.get_or_create(LISTING_URL, ttl_s=-10)
+    client = FakeClient()
+    router = build_router(client, _settings(tmp_path), link_store=store)
+    message = FakeMessage("/start")
+    command = SimpleNamespace(args=f"u_{code}")
+    try:
+        await _handler(router, "start")(message, command)
+        assert message.answers == [LANDING_CODE_FAILED_TEXT]
+        assert client.calls == []
+    finally:
+        store.close()
